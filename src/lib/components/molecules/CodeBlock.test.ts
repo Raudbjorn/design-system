@@ -41,6 +41,18 @@ describe('CodeBlock', () => {
     expect(gutter).toHaveTextContent('3');
   });
 
+  it('derives line-number count from rendered html when html is provided', () => {
+    const { container } = render(CodeBlock, {
+      code: 'first\nsecond',
+      html: '<span class="tok-var">first</span>\n<span class="tok-var">second</span>\n<span class="tok-var">third</span>',
+      showLineNumbers: true
+    });
+
+    const lines = container.querySelectorAll('[data-sv="codeblock"] .gutter li');
+    expect(lines).toHaveLength(3);
+    expect(lines.item(2)).toHaveTextContent('3');
+  });
+
   it('copies the code source on copy click', async () => {
     render(CodeBlock, { code: 'copy me' });
     screen.getByRole('button', { name: /copy/i }).click();

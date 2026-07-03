@@ -8,9 +8,12 @@
 
   let { code, html, filename, showLineNumbers = false }: Props = $props();
   let copied = $state(false);
+  const stripMarkup = (content: string): string =>
+    content.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]*>/g, '');
+  const countVisualLines = (content: string): number => content.replace(/\r?\n$/, '').split(/\r?\n/).length;
   const lineNumbers = $derived.by(() => {
-    const codeWithoutTrailingLineBreak = code.replace(/\r?\n$/, '');
-    const lineCount = codeWithoutTrailingLineBreak.split(/\r?\n/).length;
+    const lineSource = html ? stripMarkup(html) : code;
+    const lineCount = countVisualLines(lineSource);
     return Array.from({ length: lineCount }, (_, i) => i + 1);
   });
 
