@@ -8,7 +8,11 @@
 
   let { code, html, filename, showLineNumbers = false }: Props = $props();
   let copied = $state(false);
-  const lineNumbers = $derived.by(() => Array.from({ length: code.split('\n').length }, (_, i) => i + 1));
+  const lineNumbers = $derived.by(() => {
+    const codeWithoutTrailingLineBreak = code.replace(/\r?\n$/, '');
+    const lineCount = codeWithoutTrailingLineBreak.split(/\r?\n/).length;
+    return Array.from({ length: lineCount }, (_, i) => i + 1);
+  });
 
   async function copy() {
     await navigator.clipboard.writeText(code);

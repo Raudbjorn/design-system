@@ -26,7 +26,7 @@ describe('CodeBlock', () => {
 
   it('renders a line-number gutter when showLineNumbers is true', () => {
     const { container } = render(CodeBlock, {
-      code: 'first\nsecond\nthird',
+      code: 'first\nsecond\nthird\n',
       showLineNumbers: true
     });
 
