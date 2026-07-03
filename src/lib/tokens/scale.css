@@ -1,6 +1,11 @@
 :root {
   --sv-font-sans: 'Inter', system-ui, sans-serif;
   --sv-font-mono: 'Iosevka', ui-monospace, 'Courier New', monospace;
+  --sv-font-weight-400: 400;
+  --sv-font-weight-550: 550;
+  --sv-font-weight-600: 600;
+  --sv-font-weight-650: 650;
+  --sv-font-weight-700: 700;
 
   --sv-space-0: 0;
   --sv-space-1: 0.25rem;

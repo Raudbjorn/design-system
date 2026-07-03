@@ -6,10 +6,9 @@
     showLineNumbers?: boolean;
   }
 
-  // showLineNumbers: reserved styling hook, surfaced as data-numbered below.
-  // v1 renders no gutter — the prop reserves the interface for a future line-number treatment.
   let { code, html, filename, showLineNumbers = false }: Props = $props();
   let copied = $state(false);
+  const lineNumbers = $derived.by(() => Array.from({ length: code.split('\n').length }, (_, i) => i + 1));
 
   async function copy() {
     await navigator.clipboard.writeText(code);
@@ -18,7 +17,6 @@
   }
 </script>
 
-<!-- data-numbered: reserved styling hook; no gutter rendered in v1 -->
 <figure data-sv="codeblock" data-numbered={showLineNumbers}>
   <figcaption>
     <span class="name">{filename ?? ''}</span>
@@ -26,7 +24,16 @@
       {copied ? 'Copied' : 'Copy'}
     </button>
   </figcaption>
-  <pre><code>{#if html}{@html html}{:else}{code}{/if}</code></pre>
+  <div class="body">
+    {#if showLineNumbers}
+      <ol class="gutter" aria-hidden="true">
+        {#each lineNumbers as line}
+          <li>{line}</li>
+        {/each}
+      </ol>
+    {/if}
+    <pre><code>{#if html}{@html html}{:else}{code}{/if}</code></pre>
+  </div>
 </figure>
 
 <style>
@@ -58,7 +65,27 @@
   }
   figcaption button:hover { color: var(--sv-accent); border-color: var(--sv-accent); }
   figcaption button:focus-visible { outline: 2px solid var(--sv-accent); outline-offset: 2px; }
+  .body {
+    display: flex;
+    min-width: 0;
+  }
+  .gutter {
+    margin: 0;
+    padding: var(--sv-space-4) var(--sv-space-3);
+    list-style: none;
+    border-right: 1px solid var(--sv-border);
+    background: var(--sv-surface-2);
+    color: var(--sv-text-faint);
+    font-family: var(--sv-font-mono);
+    font-size: var(--sv-fs-sm);
+    line-height: var(--sv-lh-relaxed);
+    text-align: right;
+    user-select: none;
+  }
+  .gutter li { min-width: 2ch; }
   pre {
+    flex: 1;
+    min-width: 0;
     margin: 0;
     padding: var(--sv-space-4);
     overflow-x: auto;

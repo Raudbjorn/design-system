@@ -19,6 +19,28 @@ describe('CodeBlock', () => {
     expect(screen.getByText('app.ts')).toBeInTheDocument();
   });
 
+  it('does not render line numbers by default', () => {
+    const { container } = render(CodeBlock, { code: 'first\nsecond' });
+    expect(container.querySelector('[data-sv="codeblock"] .gutter')).toBeNull();
+  });
+
+  it('renders a line-number gutter when showLineNumbers is true', () => {
+    const { container } = render(CodeBlock, {
+      code: 'first\nsecond\nthird',
+      showLineNumbers: true
+    });
+
+    const block = container.querySelector('[data-sv="codeblock"]');
+    const gutter = container.querySelector('[data-sv="codeblock"] .gutter');
+    const lines = gutter?.querySelectorAll('li') ?? [];
+
+    expect(block).toHaveAttribute('data-numbered', 'true');
+    expect(gutter).not.toBeNull();
+    expect(lines).toHaveLength(3);
+    expect(gutter).toHaveTextContent('1');
+    expect(gutter).toHaveTextContent('3');
+  });
+
   it('copies the code source on copy click', async () => {
     render(CodeBlock, { code: 'copy me' });
     screen.getByRole('button', { name: /copy/i }).click();

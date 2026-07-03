@@ -16,7 +16,13 @@ describe('token entry', () => {
 
   it('scale defines the font-family + z + breakpoint tokens', () => {
     const css = read('scale.css');
-    for (const t of ['--sv-font-mono', '--sv-z-dropdown', '--sv-bp-md', '--sv-space-4']) {
+    for (const t of [
+      '--sv-font-mono',
+      '--sv-font-weight-650',
+      '--sv-z-dropdown',
+      '--sv-bp-md',
+      '--sv-space-4'
+    ]) {
       expect(css).toContain(t);
     }
   });
