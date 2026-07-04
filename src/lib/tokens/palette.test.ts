@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { contrastRatio } from '../internal/contrast';
+import { contrastRatio } from '../theme/contrast';
 import { dark, light } from './palette';
 
 describe('palette accessibility', () => {

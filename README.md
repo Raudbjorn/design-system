@@ -46,6 +46,60 @@ element:
 ```
 
 Everything is a token — override any `--sv-*` custom property to re-skin.
+Library tokens live in the `sv.tokens` cascade layer, so consumer overrides
+(layered later or unlayered) always win, whatever their specificity.
+
+### Theming as data
+
+For programmatic re-skins — hand-written presets or palettes extracted from
+source material — build the override as data and let the library gate it:
+
+```ts
+import { applyTheme, defineTheme } from '@svnbjrn/design';
+
+const result = defineTheme(
+  { bg: '#16120c', text: '#e0d3bd', accent: '#ff9d45' },
+  { base: 'dark' } // the palette it will layer over
+);
+
+if (result.ok) {
+  const dispose = applyTheme(result.theme); // reversible; scoped via { selector }
+} else {
+  // Errors as values: unknown tokens, non-hex colors (CSS-injection guard),
+  // and WCAG failures (AA 4.5:1 text, 3:1 UI — the same gates the built-in
+  // palettes pass). Drop the named tokens and retry to clamp to the base.
+  console.warn(result.issues);
+}
+```
+
+`defineTheme` also takes an ordered array of layers — later layers win per
+token, giving the strict `base → world → activity → user-override` precedence.
+`swapTheme(theme, { dispose })` swaps themes with a View Transitions crossfade
+where the browser supports it (instant otherwise), removing the old theme via
+`dispose` inside the same frame and resolving to the next disposer:
+
+```ts
+const world = defineTheme([worldOverrides, userPrefs]); // later layer wins
+if (world.ok) {
+  dispose = await swapTheme(world.theme, { dispose }); // animated when supported
+}
+```
+
+`themeCss(theme, selector?)` returns the raw CSS block if you'd rather ship it
+yourself. The full token set is also exported as W3C DTCG JSON for other
+renderers (Style Dictionary, QSS generators, …):
+
+```ts
+import tokens from '@svnbjrn/design/tokens.json';
+```
+
+### Vernacular
+
+The few built-in UI strings are props with English defaults, so worlds can
+re-voice them without forking components: `CodeBlock` takes `copyLabel`,
+`copiedLabel`, `copyAriaLabel`; `NavBar` takes `navLabel`, `menuLabel`.
+The `Vernacular` type packages these props as a world's frozen string catalog
+for spreading into components (`<CodeBlock {...vernacular.codeBlock} … />`).
 
 ## Components
 
@@ -68,9 +122,10 @@ pnpm check      # svelte-check (strict)
 pnpm build      # regenerate tokens + fonts, then svelte-package -> dist/
 ```
 
-Design tokens are generated from a single source (`src/lib/tokens/palette.ts`)
-via `pnpm run tokens`; fonts are subset from `assets/fonts-src/` via
-`pnpm run fonts`.
+Design tokens are generated from a single typed source
+(`src/lib/tokens/palette.ts` + `scale.ts`) via `pnpm run tokens`, which emits
+`colors.css`, `scale.css`, and the DTCG `tokens.json`; fonts are subset from
+`assets/fonts-src/` via `pnpm run fonts`.
 
 ## License
 

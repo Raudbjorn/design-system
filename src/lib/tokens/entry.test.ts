@@ -27,4 +27,13 @@ describe('token entry', () => {
       expect(css).toContain(t);
     }
   });
+
+  it('index.css declares the sv.tokens layer before importing its members', () => {
+    expect(read('index.css')).toContain('@layer sv.tokens;');
+  });
+
+  it('colors.css and scale.css wrap their declarations in the sv.tokens layer', () => {
+    expect(read('colors.css')).toContain('@layer sv.tokens {');
+    expect(read('scale.css')).toContain('@layer sv.tokens {');
+  });
 });

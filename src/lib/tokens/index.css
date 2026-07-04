@@ -1,3 +1,6 @@
+/* Library tokens live in the `sv.tokens` cascade layer: any consumer
+   override — layered later or unlayered — wins without specificity fights. */
+@layer sv.tokens;
 @import './fonts.css';
 @import './colors.css';
 @import './scale.css';

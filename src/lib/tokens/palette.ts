@@ -1,7 +1,5 @@
-export type Palette = Record<string, string>;
-
 // Dark theme (default). Values hand-verified for WCAG AA where noted.
-export const dark: Palette = {
+export const dark = {
   bg: '#191919',
   'surface-1': '#1e1e1e',
   'surface-2': '#252526',
@@ -24,7 +22,13 @@ export const dark: Palette = {
   'syn-func': '#dcdcaa',
   'syn-comment': '#74a55e', // AA (>=4.5:1) on surface-3, the CodeBlock bg; VS Code's #6a9955 only hit 4.13
   'syn-number': '#b5cea8'
-};
+} as const satisfies Record<string, string>;
+
+/** Every token name in the system — the allowlist for theme overrides. */
+export type TokenName = keyof typeof dark;
+
+/** A full palette: one value per token. */
+export type Palette = Record<TokenName, string>;
 
 // Light theme mirror — soft pale-yellow "paper". The bg is held below full
 // brightness and the ramp warmed toward its hue so it reads as ink-on-paper,
