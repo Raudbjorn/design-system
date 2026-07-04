@@ -26,3 +26,9 @@
   font-display: swap;
   src: url('../fonts/Iosevka-Bold.woff2') format('woff2');
 }
+
+:root {
+  --sv-font-weight-normal: 400;
+  --sv-font-weight-medium: 500;
+  --sv-font-weight-semibold: 600;
+}
