@@ -31,7 +31,7 @@
     {#snippet header()}<Text tone="strong">A card</Text>{/snippet}
     <Text>Body text in the card.</Text>
   </Card>
-  <CodeBlock code={'const x = 1;\nconsole.log(x);'} filename="demo.ts" />
+  <CodeBlock code={'const x = 1;\nconsole.log(x);\nexport default x;'} filename="demo.ts" showLineNumbers />
 </Stack>
 
 <style>
