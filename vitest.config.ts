@@ -11,6 +11,7 @@ export default defineConfig({
     exclude: [
       '**/node_modules/**',
       '**/dist/**',
+      '**/.claude/**',
       '**/.svelte-kit/**',
       '**/cypress/**',
       '**/.{idea,git,cache,output,temp}/**',
