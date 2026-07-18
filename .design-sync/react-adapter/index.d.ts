@@ -264,16 +264,26 @@ export interface Vernacular {
   navBar?: Pick<NavBarProps, 'navLabel' | 'menuLabel'>;
 }
 
+interface FormControlProps {
+  id?: string;
+  name?: string;
+  form?: string;
+  disabled?: boolean;
+  required?: boolean;
+  'aria-label'?: string;
+  'aria-describedby'?: string;
+  'aria-invalid'?: React.AriaAttributes['aria-invalid'];
+  'aria-required'?: React.AriaAttributes['aria-required'];
+}
+
 /** Labelled text field with hint + error states. */
-export interface InputProps extends Omit<
-  React.InputHTMLAttributes<HTMLInputElement>,
-  'children' | 'value' | 'type' | 'readOnly' | 'onInput' | 'onChange'
-> {
+export interface InputProps extends FormControlProps {
   value?: string;
   label?: string;
   hint?: string;
   /** String message (shown) or boolean flag; either turns the border red. */
   error?: string | boolean;
+  placeholder?: string;
   type?: 'text' | 'email' | 'password' | 'search';
   mono?: boolean;
   readonly?: boolean;
@@ -284,10 +294,7 @@ export interface InputProps extends Omit<
 export declare const Input: React.FC<InputProps>;
 
 /** Native select restyled to the token surface. */
-export interface SelectProps extends Omit<
-  React.SelectHTMLAttributes<HTMLSelectElement>,
-  'children' | 'value' | 'onChange' | 'multiple'
-> {
+export interface SelectProps extends FormControlProps {
   value?: string;
   options: { value: string; label: string }[];
   label?: string;
@@ -297,10 +304,7 @@ export interface SelectProps extends Omit<
 export declare const Select: React.FC<SelectProps>;
 
 /** Soft-fill checkbox. `disabled` renders the coral unavailable state. */
-export interface CheckboxProps extends Omit<
-  React.InputHTMLAttributes<HTMLInputElement>,
-  'children' | 'type' | 'checked' | 'onChange'
-> {
+export interface CheckboxProps extends FormControlProps {
   checked?: boolean;
   onchange?: (checked: boolean) => void;
   onChange?: (checked: boolean) => void;

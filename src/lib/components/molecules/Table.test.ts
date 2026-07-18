@@ -69,4 +69,22 @@ describe('Table', () => {
     expect(renderedRows[0]).toHaveTextContent('Missing A');
     expect(renderedRows[3]).toHaveTextContent('Duplicate B');
   });
+
+  it('replaces a lone keyless row instead of reusing its keyed block', async () => {
+    const columns = [{ key: 'name', header: 'Name' }];
+    const { container, rerender } = render(Table, {
+      columns,
+      rows: [{ name: 'First' }],
+      rowKey: 'id'
+    });
+    const firstRow = container.querySelector('tbody tr');
+    await rerender({
+      columns,
+      rows: [{ name: 'Replacement' }],
+      rowKey: 'id'
+    });
+    const replacementRow = container.querySelector('tbody tr');
+    expect(replacementRow).not.toBe(firstRow);
+    expect(replacementRow).toHaveTextContent('Replacement');
+  });
 });

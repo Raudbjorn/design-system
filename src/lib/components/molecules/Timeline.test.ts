@@ -18,7 +18,7 @@ describe('Timeline', () => {
     expect(items[0]?.tagName).toBe('LI');
     expect(container.querySelector('[data-sv="tl-spinner"]')).toHaveAttribute(
       'aria-label',
-      'Deploy loading'
+      'Loading Deploy'
     );
   });
 

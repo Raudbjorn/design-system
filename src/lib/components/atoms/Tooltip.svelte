@@ -123,6 +123,15 @@
     transition: opacity 0.12s ease;
     z-index: var(--sv-z-dropdown);
   }
+  [data-sv='tooltip']::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 8px;
+  }
+  [data-placement='top']::before { top: 100%; }
+  [data-placement='bottom']::before { bottom: 100%; }
   [data-placement='top'] { bottom: calc(100% + 8px); }
   [data-placement='bottom'] { top: calc(100% + 8px); }
   [data-open='true'] { opacity: 1; }
