@@ -73,10 +73,11 @@ export function wrap(name, SvelteComponent, snippetProps = []) {
       readOnly: 'readonly',
     };
     for (const [reactName, svelteName] of Object.entries(propAliases)) {
-      if (svelteProps[reactName] && !svelteProps[svelteName]) {
+      if (svelteProps[reactName] === undefined) continue;
+      if (svelteProps[svelteName] === undefined) {
         svelteProps[svelteName] = svelteProps[reactName];
-        delete svelteProps[reactName];
       }
+      delete svelteProps[reactName];
     }
     for (const k of snippetProps) {
       const node = props[k];
