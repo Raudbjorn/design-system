@@ -1,0 +1,80 @@
++++
+
+[Button]
+description = "Button component"
+
+[Link]
+description = "Link component"
+
+[StatCard]
+description = "StatCard component"
+
+[Input]
+description = "Input component"
+
+[Select]
+description = "Select component"
+
+[Checkbox]
+description = "Checkbox component"
+
+[Radio]
+description = "Radio component"
+
+[Switch]
+description = "Switch component"
+
+[Alert]
+description = "Alert component"
+
+[Tooltip]
+description = "Tooltip component"
+
+[Table]
+description = "Table component"
+
+[Timeline]
+description = "Timeline component"
+
+[CodeBlock]
+description = "CodeBlock component"
++++
+
+--- Button
+div w-full h-[1] text-[#ff0000] bg-[#000033] "Button: {label}"
+
+--- Link
+div w-full h-[1] "Link"
+
+--- StatCard
+div w-full h-[1] "StatCard"
+
+--- Input
+div w-full h-[1] "Input"
+
+--- Select
+div w-full h-[1] "Select"
+
+--- Checkbox
+div w-full h-[1] "Checkbox"
+
+--- Radio
+div w-full h-[1] "Radio"
+
+--- Switch
+div w-full h-[1] "Switch"
+
+--- Alert
+div w-full h-[1] "Alert"
+
+--- Tooltip
+div w-full h-[1] "Tooltip"
+
+--- Table
+div w-full h-[1] "Table"
+
+--- Timeline
+div w-full h-[1] "Timeline"
+
+--- CodeBlock
+div w-full h-[1] "CodeBlock"

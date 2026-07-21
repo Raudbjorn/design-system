@@ -15,6 +15,10 @@ unicode-width = "=0.2.0"
 tui-overlay = "=0.1.2"
 tui-pantry = "=0.4.0"
 thiserror = "2"
+# `toml` is also a transitive dep of `tui-pantry`, so pinning the exact
+# version they share (`0.9.12+spec-1.1.0`, per Cargo.lock) keeps the
+# lockfile stable and guarantees a single crate instance per dep graph.
+toml = "=0.9.12"
 crepuscularity-tui = "=0.4.22"
 
 # Approved contingency: point the workspace at the sibling Crepus checkout that

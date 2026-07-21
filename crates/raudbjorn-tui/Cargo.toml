@@ -13,6 +13,7 @@ unicode-width = { workspace = true }
 tui-overlay = { workspace = true, optional = true }
 tui-pantry = { workspace = true, optional = true }
 thiserror = { workspace = true }
+toml = { workspace = true }
 crepuscularity-tui.workspace = true
 
 [dev-dependencies]

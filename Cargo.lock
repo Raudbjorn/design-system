@@ -1214,6 +1214,7 @@ dependencies = [
  "crossterm",
  "ratatui",
  "thiserror 2.0.19",
+ "toml 0.9.12+spec-1.1.0",
  "tui-overlay",
  "tui-pantry",
  "unicode-width",

@@ -36,7 +36,6 @@ pub enum ColorProfile {
     /// "Reset" emitted.
     NoColor,
 }
-
 /// Glyph profile: either full Unicode box drawing / emoji / etc., or
 /// width-one ASCII fallback for terminal emulators without Unicode fonts.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -118,6 +117,17 @@ impl TerminalProfile {
         Ok(TerminalProfile { color, glyphs })
     }
 }
+
+/// `Default` for `TerminalProfile` exists so application
+/// code (and tests) can build a profile without going
+/// through [`TerminalProfile::from_env`]. The default matches
+/// `Plan §4`: TrueColor + Unicode glyphs.
+impl Default for TerminalProfile {
+    fn default() -> Self {
+        Self::new(ColorProfile::TrueColor, GlyphProfile::Unicode)
+    }
+}
+
 
 /// Quantize `palette` to `profile`. `TrueColor` is a no-op; `NoColor` and
 /// `Mono` reset foreground/background to `Color::Reset` while

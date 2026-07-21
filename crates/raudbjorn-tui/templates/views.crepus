@@ -1,0 +1,16 @@
++++
+
+[Modal]
+description = "Modal component"
+
+[Sheet]
+description = "Sheet component"
++++
+
+--- Modal
+div w-full h-full flex-col
+  include atoms.crepus#Heading title="Modal"
+  div w-full h-[1] "{body}"
+
+--- Sheet
+div w-full h-[1] "Sheet"

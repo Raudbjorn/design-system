@@ -1,0 +1,32 @@
++++
+
+[Stack]
+description = "Stack component"
+
+[Card]
+description = "Card component"
+
+[NavBar]
+description = "NavBar component"
+
+[Breadcrumb]
+description = "Breadcrumb component"
+
+[Tabs]
+description = "Tabs component"
++++
+
+--- Stack
+div w-full h-[1] "Stack"
+
+--- Card
+div w-full h-[1] "Card"
+
+--- NavBar
+div w-full h-[1] "NavBar"
+
+--- Breadcrumb
+div w-full h-[1] "Breadcrumb"
+
+--- Tabs
+div w-full h-[1] "Tabs"

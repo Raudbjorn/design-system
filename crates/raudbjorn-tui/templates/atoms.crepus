@@ -1,0 +1,50 @@
++++
+
+[Text]
+description = "Text component"
+
+[Heading]
+description = "Heading component"
+
+[Icon]
+description = "Icon component"
+
+[Kbd]
+description = "Kbd component"
+
+[Badge]
+description = "Badge component"
+
+[Avatar]
+description = "Avatar component"
+
+[Spinner]
+description = "Spinner component"
+
+[Progress]
+description = "Progress component"
++++
+
+--- Text
+div w-full h-[1] "Text"
+
+--- Heading
+div w-full h-[1] "Heading"
+
+--- Icon
+div w-full h-[1] "Icon"
+
+--- Kbd
+div w-full h-[1] "Kbd"
+
+--- Badge
+div w-full h-[1] "Badge"
+
+--- Avatar
+div w-full h-[1] "Avatar"
+
+--- Spinner
+div w-full h-[1] "Spinner"
+
+--- Progress
+div w-full h-[1] "Progress"
