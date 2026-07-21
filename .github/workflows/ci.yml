@@ -24,6 +24,15 @@ jobs:
       - run: pnpm run check
       - run: pnpm test
 
+  tui:
+    name: Rust workspace (raudbjorn-tui)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@1.96.1
+      - run: cargo check --workspace --all-targets
+      - run: cargo test --workspace
+      - run: cargo test -p raudbjorn-tui --features pantry
   argos:
     name: Visual tests & Storybook deploy
     if: ${{ false }} # Disabled until the visual test and deploy action is re-enabled.

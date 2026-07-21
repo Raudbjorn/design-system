@@ -1,0 +1,31 @@
+[package]
+name = "raudbjorn-tui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Native Ratatui/Crepus counterpart to the @svnbjrn/design component library. Terminal rendering oracle, Pantry dev browser, and Homelab Views."
+
+[dependencies]
+ratatui = { workspace = true }
+crossterm = { workspace = true }
+unicode-width = { workspace = true }
+tui-overlay = { workspace = true, optional = true }
+tui-pantry = { workspace = true, optional = true }
+thiserror = { workspace = true }
+crepuscularity-tui.workspace = true
+
+[dev-dependencies]
+ratatui = { workspace = true, features = ["crossterm"] }
+
+[features]
+# `pantry` is the ONLY route that compiles Pantry/Overlay. Production and
+# default builds must not depend on either.
+pantry = ["dep:tui-pantry", "dep:tui-overlay"]
+
+[[example]]
+name = "gallery"
+required-features = ["pantry"]
+
+[lib]
+path = "src/lib.rs"

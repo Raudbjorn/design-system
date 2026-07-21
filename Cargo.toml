@@ -1,0 +1,32 @@
+[workspace]
+resolver = "3"
+members = ["crates/raudbjorn-tui"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+license = "MIT"
+
+[workspace.dependencies]
+ratatui = "=0.30.2"
+crossterm = "=0.29.0"
+unicode-width = "=0.2.0"
+tui-overlay = "=0.1.2"
+tui-pantry = "=0.4.0"
+thiserror = "2"
+crepuscularity-tui = "=0.4.22"
+
+# Approved contingency: point the workspace at the sibling Crepus checkout that
+# ships the public Buffer renderer (crepuscularity-tui 0.4.22 + BufferRenderer
+# API). Patch removal is the last step of the plan (Task 10 / human acceptance);
+# the patch must not leak into a committed clean clone of this repo. The
+# workspace still builds from a fresh clone via this [patch.crates-io] block.
+[patch.crates-io]
+crepuscularity-tui = { path = "/home/svnbjrn/projects/design/crepuscularity-buffer-renderer/crates/crepuscularity-tui" }
+crepuscularity-core = { path = "/home/svnbjrn/projects/design/crepuscularity-buffer-renderer/crates/crepuscularity-core" }
+crepuscularity_macros = { path = "/home/svnbjrn/projects/design/crepuscularity-buffer-renderer/crates/crepuscularity_macros" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
