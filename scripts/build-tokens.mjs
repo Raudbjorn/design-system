@@ -16,6 +16,8 @@ import { emitColorsCss, emitScaleCss } from './emitters/emit-css.mjs';
 import { emitPaletteTs } from './emitters/emit-palette-ts.mjs';
 import { emitResolvedJson } from './emitters/emit-json.mjs';
 import { emitQss } from './emitters/emit-qss.mjs';
+import { emitTuiRust } from './emitters/emit-tui-rust.mjs';
+import { emitPantryToml } from './emitters/emit-pantry-toml.mjs';
 
 const prepared = prepareBuild();
 if (!prepared.ok) {
@@ -26,15 +28,20 @@ const { base, themes } = prepared.value;
 
 const QSS_DIR = join(TOKENS_DIR, '../qss');
 const RESOLVED_DIR = join(TOKENS_DIR, 'resolved');
+const TUI_THEME_DIR = join(TOKENS_DIR, '../../../crates/raudbjorn-tui/src/theme');
+const TUI_DIR = join(TOKENS_DIR, '../../../crates/raudbjorn-tui');
 mkdirSync(QSS_DIR, { recursive: true });
 mkdirSync(RESOLVED_DIR, { recursive: true });
+mkdirSync(TUI_THEME_DIR, { recursive: true });
 
 const outputs = [
   [join(TOKENS_DIR, 'scale.css'), emitScaleCss(base)],
   [join(TOKENS_DIR, 'colors.css'), emitColorsCss(themes)],
   [join(TOKENS_DIR, 'palette.ts'), emitPaletteTs(themes)],
   ...themes.map((t) => [join(RESOLVED_DIR, `${t.name}.tokens.json`), emitResolvedJson(t)]),
-  ...themes.map((t) => [join(QSS_DIR, `${t.name}.qss`), emitQss(t)])
+  ...themes.map((t) => [join(QSS_DIR, `${t.name}.qss`), emitQss(t)]),
+  [join(TUI_THEME_DIR, 'generated.rs'), emitTuiRust(themes)],
+  [join(TUI_DIR, 'pantry.toml'), emitPantryToml(themes)]
 ];
 
 for (const [path, content] of outputs) {
