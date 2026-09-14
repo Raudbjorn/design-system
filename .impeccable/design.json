@@ -1,0 +1,1802 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-13T21:19:08.354Z",
+  "title": "Design System: @svnbjrn/design",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Editor Ink",
+        "canonical": "#191919",
+        "cssVar": "--sv-bg",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#606060",
+          "#808080",
+          "#a1a1a1",
+          "#c7c7c7",
+          "#eeeeee"
+        ]
+      },
+      "surface-1": {
+        "role": "neutral",
+        "displayName": "Panel Gray",
+        "canonical": "#1e1e1e",
+        "cssVar": "--sv-surface-1",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#606060",
+          "#808080",
+          "#a1a1a1",
+          "#c7c7c7",
+          "#eeeeee"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Raised Gray",
+        "canonical": "#252526",
+        "cssVar": "--sv-surface-2",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242425",
+          "#404041",
+          "#606061",
+          "#808081",
+          "#a1a1a2",
+          "#c7c7c8",
+          "#eeeef0"
+        ]
+      },
+      "surface-3": {
+        "role": "neutral",
+        "displayName": "Inset Gray",
+        "canonical": "#2d2d2d",
+        "cssVar": "--sv-surface-3",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#606060",
+          "#808080",
+          "#a1a1a1",
+          "#c7c7c7",
+          "#eeeeee"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#3c3c3c",
+        "cssVar": "--sv-border",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#606060",
+          "#808080",
+          "#a1a1a1",
+          "#c7c7c7",
+          "#eeeeee"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Body Ink",
+        "canonical": "#d4d4d4",
+        "cssVar": "--sv-text",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#606060",
+          "#808080",
+          "#a1a1a1",
+          "#c7c7c7",
+          "#eeeeee"
+        ]
+      },
+      "text-strong": {
+        "role": "neutral",
+        "displayName": "Bright Ink",
+        "canonical": "#f5f5f5",
+        "cssVar": "--sv-text-strong",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#606060",
+          "#808080",
+          "#a1a1a1",
+          "#c7c7c7",
+          "#eeeeee"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#9a9a9a",
+        "cssVar": "--sv-text-muted",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#606060",
+          "#808080",
+          "#a1a1a1",
+          "#c7c7c7",
+          "#eeeeee"
+        ]
+      },
+      "text-faint": {
+        "role": "neutral",
+        "displayName": "Faint Ink",
+        "canonical": "#858585",
+        "cssVar": "--sv-text-faint",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#606060",
+          "#808080",
+          "#a1a1a1",
+          "#c7c7c7",
+          "#eeeeee"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Syntax Teal",
+        "canonical": "#4ec9b0",
+        "cssVar": "--sv-accent",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#00110b",
+          "#002e23",
+          "#004e3f",
+          "#00745f",
+          "#00967f",
+          "#3ab9a0",
+          "#68e0c6",
+          "#9bffed"
+        ]
+      },
+      "accent-2": {
+        "role": "secondary",
+        "displayName": "Diff Coral",
+        "canonical": "#e06c75",
+        "cssVar": "--sv-accent-2",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#230002",
+          "#50000c",
+          "#7a0422",
+          "#a23442",
+          "#c75660",
+          "#ee7881",
+          "#ffa7ac",
+          "#ffe2e3"
+        ]
+      },
+      "accent-rust": {
+        "role": "tertiary",
+        "displayName": "String Rust",
+        "canonical": "#ce9178",
+        "cssVar": "--sv-accent-rust",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#210000",
+          "#431200",
+          "#632f18",
+          "#875039",
+          "#aa7058",
+          "#ce9178",
+          "#f6b69c",
+          "#ffe5d4"
+        ]
+      },
+      "mix-target": {
+        "role": "utility",
+        "displayName": "Hover Mix Target",
+        "canonical": "#ffffff",
+        "cssVar": "--sv-mix-target",
+        "theme": "dark",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#606060",
+          "#808080",
+          "#a1a1a1",
+          "#c7c7c7",
+          "#eeeeee"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Pass Green",
+        "canonical": "#74a55e",
+        "cssVar": "--sv-success",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#001100",
+          "#032e00",
+          "#1f4c00",
+          "#406e29",
+          "#608f49",
+          "#80b26a",
+          "#a5d98f",
+          "#ccffb5"
+        ]
+      },
+      "error": {
+        "role": "status",
+        "displayName": "Fault Red",
+        "canonical": "#ff5b48",
+        "cssVar": "--sv-error",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#240000",
+          "#510000",
+          "#830000",
+          "#b80000",
+          "#df3c2c",
+          "#ff634f",
+          "#ffa99a",
+          "#ffe3dc"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Caution Orange",
+        "canonical": "#ffa500",
+        "cssVar": "--sv-warning",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#180600",
+          "#3a1b00",
+          "#603400",
+          "#8c5100",
+          "#b76d00",
+          "#e38b00",
+          "#ffb12a",
+          "#ffe7bc"
+        ]
+      },
+      "info": {
+        "role": "status",
+        "displayName": "Note Blue",
+        "canonical": "#6fa8c7",
+        "cssVar": "--sv-info",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#000d1e",
+          "#002942",
+          "#034661",
+          "#2f6784",
+          "#5088a6",
+          "#71aac9",
+          "#96d0f1",
+          "#ccf6ff"
+        ]
+      },
+      "syn-keyword": {
+        "role": "syntax",
+        "displayName": "Syntax Keyword",
+        "canonical": "#569cd6",
+        "cssVar": "--sv-syn-keyword",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#000b27",
+          "#00254f",
+          "#004276",
+          "#1a659b",
+          "#4086bf",
+          "#62a8e3",
+          "#88cfff",
+          "#d5f3ff"
+        ]
+      },
+      "syn-string": {
+        "role": "syntax",
+        "displayName": "Syntax String",
+        "canonical": "#ce9178",
+        "cssVar": "--sv-syn-string",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#210000",
+          "#431200",
+          "#632f18",
+          "#875039",
+          "#aa7058",
+          "#ce9178",
+          "#f6b69c",
+          "#ffe5d4"
+        ]
+      },
+      "syn-var": {
+        "role": "syntax",
+        "displayName": "Syntax Variable",
+        "canonical": "#9cdcfe",
+        "cssVar": "--sv-syn-var",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#000e1e",
+          "#002942",
+          "#004662",
+          "#286886",
+          "#4a89a8",
+          "#6cabcb",
+          "#91d1f3",
+          "#cbf6ff"
+        ]
+      },
+      "syn-func": {
+        "role": "syntax",
+        "displayName": "Syntax Function",
+        "canonical": "#dcdcaa",
+        "cssVar": "--sv-syn-func",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#0e0c00",
+          "#282600",
+          "#434214",
+          "#646336",
+          "#848355",
+          "#a5a575",
+          "#cbcb9a",
+          "#f2f2c0"
+        ]
+      },
+      "syn-comment": {
+        "role": "syntax",
+        "displayName": "Syntax Comment",
+        "canonical": "#74a55e",
+        "cssVar": "--sv-syn-comment",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#001100",
+          "#032e00",
+          "#1f4c00",
+          "#406e29",
+          "#608f49",
+          "#80b26a",
+          "#a5d98f",
+          "#ccffb5"
+        ]
+      },
+      "syn-number": {
+        "role": "syntax",
+        "displayName": "Syntax Number",
+        "canonical": "#b5cea8",
+        "cssVar": "--sv-syn-number",
+        "theme": "dark",
+        "inFrontmatter": true,
+        "tonalRamp": [
+          "#021000",
+          "#172a0a",
+          "#324726",
+          "#526846",
+          "#718865",
+          "#92aa85",
+          "#b7d0aa",
+          "#def8d1"
+        ]
+      },
+      "light-bg": {
+        "role": "neutral",
+        "displayName": "Manual Paper",
+        "canonical": "#f1e7c4",
+        "cssVar": "--sv-bg",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#120a00",
+          "#2c2305",
+          "#483f21",
+          "#696041",
+          "#898060",
+          "#aba180",
+          "#d1c7a5",
+          "#f9efcb"
+        ]
+      },
+      "light-surface-1": {
+        "role": "neutral",
+        "displayName": "Panel Gray (Paper)",
+        "canonical": "#ece1b8",
+        "cssVar": "--sv-surface-1",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#120a00",
+          "#2c2300",
+          "#493f1b",
+          "#6a603b",
+          "#8a805a",
+          "#aca27b",
+          "#d2c89f",
+          "#faefc5"
+        ]
+      },
+      "light-surface-2": {
+        "role": "neutral",
+        "displayName": "Raised Gray (Paper)",
+        "canonical": "#e6dcb2",
+        "cssVar": "--sv-surface-2",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#110a00",
+          "#2c2300",
+          "#48401a",
+          "#6a613b",
+          "#8a815a",
+          "#aca27a",
+          "#d2c89e",
+          "#f9efc5"
+        ]
+      },
+      "light-surface-3": {
+        "role": "neutral",
+        "displayName": "Inset Gray (Paper)",
+        "canonical": "#e0d5a8",
+        "cssVar": "--sv-surface-3",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#110a00",
+          "#2d2300",
+          "#493f16",
+          "#6b6037",
+          "#8b8056",
+          "#ada277",
+          "#d3c89b",
+          "#faefc1"
+        ]
+      },
+      "light-border": {
+        "role": "neutral",
+        "displayName": "Hairline (Paper)",
+        "canonical": "#c7ba85",
+        "cssVar": "--sv-border",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#110a00",
+          "#2e2300",
+          "#4b3f07",
+          "#6c602d",
+          "#8d804d",
+          "#afa26e",
+          "#d5c892",
+          "#fdefb8"
+        ]
+      },
+      "light-text": {
+        "role": "neutral",
+        "displayName": "Body Ink (Paper)",
+        "canonical": "#3a3527",
+        "cssVar": "--sv-text",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#0f0b02",
+          "#282416",
+          "#453f31",
+          "#666051",
+          "#868070",
+          "#a7a191",
+          "#cdc7b6",
+          "#f5eedd"
+        ]
+      },
+      "light-text-strong": {
+        "role": "neutral",
+        "displayName": "Paper Ink",
+        "canonical": "#2a2617",
+        "cssVar": "--sv-text-strong",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#0f0b01",
+          "#282415",
+          "#444030",
+          "#656150",
+          "#85806f",
+          "#a6a28f",
+          "#ccc7b5",
+          "#f4efdb"
+        ]
+      },
+      "light-text-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink (Paper)",
+        "canonical": "#605b47",
+        "cssVar": "--sv-text-muted",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#0f0b00",
+          "#292412",
+          "#45402d",
+          "#66614c",
+          "#86806b",
+          "#a7a28c",
+          "#cdc8b1",
+          "#f5efd7"
+        ]
+      },
+      "light-text-faint": {
+        "role": "neutral",
+        "displayName": "Faint Ink (Paper)",
+        "canonical": "#65604b",
+        "cssVar": "--sv-text-faint",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#0f0b00",
+          "#292411",
+          "#45402c",
+          "#66614c",
+          "#86816b",
+          "#a7a28b",
+          "#cdc8b0",
+          "#f5efd7"
+        ]
+      },
+      "light-accent": {
+        "role": "primary",
+        "displayName": "Deep Syntax Teal",
+        "canonical": "#1f6659",
+        "cssVar": "--sv-accent",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#00110b",
+          "#002e24",
+          "#004c40",
+          "#286e61",
+          "#4b8f80",
+          "#6db1a2",
+          "#93d7c7",
+          "#baffef"
+        ]
+      },
+      "light-accent-2": {
+        "role": "secondary",
+        "displayName": "Deep Diff Coral",
+        "canonical": "#8d3740",
+        "cssVar": "--sv-accent-2",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#230002",
+          "#4e000e",
+          "#711c29",
+          "#974048",
+          "#bc6167",
+          "#e18288",
+          "#ffa8ac",
+          "#ffe2e3"
+        ]
+      },
+      "light-accent-rust": {
+        "role": "tertiary",
+        "displayName": "String Rust (Paper)",
+        "canonical": "#874a30",
+        "cssVar": "--sv-accent-rust",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#210000",
+          "#450e00",
+          "#662c12",
+          "#8b4e34",
+          "#ae6e53",
+          "#d28f73",
+          "#fbb497",
+          "#ffe5d4"
+        ]
+      },
+      "light-mix-target": {
+        "role": "utility",
+        "displayName": "Hover Mix Target (Paper)",
+        "canonical": "#000000",
+        "cssVar": "--sv-mix-target",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#606060",
+          "#808080",
+          "#a1a1a1",
+          "#c7c7c7",
+          "#eeeeee"
+        ]
+      },
+      "light-success": {
+        "role": "status",
+        "displayName": "Pass Green (Paper)",
+        "canonical": "#086326",
+        "cssVar": "--sv-success",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#001200",
+          "#003000",
+          "#005012",
+          "#217335",
+          "#469454",
+          "#68b675",
+          "#8edd9a",
+          "#b5ffc0"
+        ]
+      },
+      "light-error": {
+        "role": "status",
+        "displayName": "Fault Red (Paper)",
+        "canonical": "#9d2b20",
+        "cssVar": "--sv-error",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#240000",
+          "#510000",
+          "#7d0000",
+          "#a53327",
+          "#cb5647",
+          "#f17868",
+          "#ffa99a",
+          "#ffe3dc"
+        ]
+      },
+      "light-warning": {
+        "role": "status",
+        "displayName": "Caution Orange (Paper)",
+        "canonical": "#7d4800",
+        "cssVar": "--sv-warning",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#1a0500",
+          "#3d1900",
+          "#633100",
+          "#885212",
+          "#aa7238",
+          "#ce935a",
+          "#f6b97f",
+          "#ffe7c3"
+        ]
+      },
+      "light-info": {
+        "role": "status",
+        "displayName": "Note Blue (Paper)",
+        "canonical": "#205d7d",
+        "cssVar": "--sv-info",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#000d20",
+          "#002845",
+          "#004564",
+          "#2b6788",
+          "#4d88aa",
+          "#6eaacd",
+          "#94d0f5",
+          "#cef5ff"
+        ]
+      },
+      "light-syn-keyword": {
+        "role": "syntax",
+        "displayName": "Syntax Keyword (Paper)",
+        "canonical": "#274a86",
+        "cssVar": "--sv-syn-keyword",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#000037",
+          "#001f57",
+          "#1b3d78",
+          "#3b5f9d",
+          "#5a80c1",
+          "#7aa2e5",
+          "#9fc8ff",
+          "#def0ff"
+        ]
+      },
+      "light-syn-string": {
+        "role": "syntax",
+        "displayName": "Syntax String (Paper)",
+        "canonical": "#8a4326",
+        "cssVar": "--sv-syn-string",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#220000",
+          "#4a0500",
+          "#6b2706",
+          "#91492c",
+          "#b56a4c",
+          "#d98b6c",
+          "#ffb091",
+          "#ffe4d5"
+        ]
+      },
+      "light-syn-var": {
+        "role": "syntax",
+        "displayName": "Syntax Variable (Paper)",
+        "canonical": "#2f3f6e",
+        "cssVar": "--sv-syn-var",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#02042d",
+          "#13204c",
+          "#2d3d6c",
+          "#4c5e90",
+          "#6b7eb2",
+          "#8ba0d6",
+          "#b0c6fe",
+          "#e2eeff"
+        ]
+      },
+      "light-syn-func": {
+        "role": "syntax",
+        "displayName": "Syntax Function (Paper)",
+        "canonical": "#6a531f",
+        "cssVar": "--sv-syn-func",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#140800",
+          "#342000",
+          "#523c01",
+          "#745d2a",
+          "#957d4a",
+          "#b79e6a",
+          "#dec48f",
+          "#ffebb5"
+        ]
+      },
+      "light-syn-comment": {
+        "role": "syntax",
+        "displayName": "Syntax Comment (Paper)",
+        "canonical": "#525f36",
+        "cssVar": "--sv-syn-comment",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#070e00",
+          "#1e2900",
+          "#39451d",
+          "#59673d",
+          "#79875c",
+          "#9aa97c",
+          "#bfcfa1",
+          "#e6f6c7"
+        ]
+      },
+      "light-syn-number": {
+        "role": "syntax",
+        "displayName": "Syntax Number (Paper)",
+        "canonical": "#2f5f45",
+        "cssVar": "--sv-syn-number",
+        "theme": "light",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#001203",
+          "#002d17",
+          "#194b32",
+          "#3c6c52",
+          "#5c8d71",
+          "#7daf91",
+          "#a2d5b7",
+          "#c9fddd"
+        ]
+      },
+      "amber-bg": {
+        "role": "neutral",
+        "displayName": "Sodium Night",
+        "canonical": "#0f0e0d",
+        "cssVar": "--sv-bg",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#0c0b0a",
+          "#252423",
+          "#413f3e",
+          "#61605f",
+          "#81807e",
+          "#a3a1a0",
+          "#c8c7c5",
+          "#f0eeec"
+        ]
+      },
+      "amber-surface-1": {
+        "role": "neutral",
+        "displayName": "Panel Gray (Amber)",
+        "canonical": "#1a1815",
+        "cssVar": "--sv-surface-1",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#0d0b08",
+          "#262420",
+          "#423f3c",
+          "#62605c",
+          "#82807c",
+          "#a4a19d",
+          "#cac7c3",
+          "#f1eeea"
+        ]
+      },
+      "amber-surface-2": {
+        "role": "neutral",
+        "displayName": "Raised Gray (Amber)",
+        "canonical": "#221f1a",
+        "cssVar": "--sv-surface-2",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#0d0b07",
+          "#27241e",
+          "#433f3a",
+          "#63605a",
+          "#838079",
+          "#a5a19a",
+          "#cbc7c0",
+          "#f2eee7"
+        ]
+      },
+      "amber-surface-3": {
+        "role": "neutral",
+        "displayName": "Inset Gray (Amber)",
+        "canonical": "#2b271f",
+        "cssVar": "--sv-surface-3",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#0e0b05",
+          "#27241c",
+          "#443f37",
+          "#646057",
+          "#848076",
+          "#a6a197",
+          "#ccc7bc",
+          "#f3eee3"
+        ]
+      },
+      "amber-border": {
+        "role": "neutral",
+        "displayName": "Hairline (Amber)",
+        "canonical": "#332e26",
+        "cssVar": "--sv-border",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#0f0a05",
+          "#28231c",
+          "#443f37",
+          "#656057",
+          "#857f76",
+          "#a7a197",
+          "#cdc6bc",
+          "#f4eee3"
+        ]
+      },
+      "amber-text": {
+        "role": "neutral",
+        "displayName": "Body Ink (Amber)",
+        "canonical": "#e2d9c8",
+        "cssVar": "--sv-text",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#100a02",
+          "#2a2316",
+          "#463f31",
+          "#675f51",
+          "#877f70",
+          "#a9a090",
+          "#cfc6b6",
+          "#f7eddc"
+        ]
+      },
+      "amber-text-strong": {
+        "role": "neutral",
+        "displayName": "Bright Ink (Amber)",
+        "canonical": "#f1e7c4",
+        "cssVar": "--sv-text-strong",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#120a00",
+          "#2c2305",
+          "#483f21",
+          "#696041",
+          "#898060",
+          "#aba180",
+          "#d1c7a5",
+          "#f9efcb"
+        ]
+      },
+      "amber-text-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink (Amber)",
+        "canonical": "#a89c86",
+        "cssVar": "--sv-text-muted",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#120900",
+          "#2c2210",
+          "#493e2b",
+          "#6a5f4b",
+          "#8a7f69",
+          "#aca08a",
+          "#d2c6af",
+          "#faedd5"
+        ]
+      },
+      "amber-text-faint": {
+        "role": "neutral",
+        "displayName": "Faint Ink (Amber)",
+        "canonical": "#948a76",
+        "cssVar": "--sv-text-faint",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#110a00",
+          "#2b2312",
+          "#473f2d",
+          "#695f4c",
+          "#897f6b",
+          "#aba08c",
+          "#d1c6b1",
+          "#f8edd7"
+        ]
+      },
+      "amber-accent": {
+        "role": "primary",
+        "displayName": "Sodium Amber",
+        "canonical": "#d4a017",
+        "cssVar": "--sv-accent",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#150800",
+          "#342000",
+          "#573a00",
+          "#805900",
+          "#a77700",
+          "#cc9800",
+          "#f4be45",
+          "#ffeaa3"
+        ]
+      },
+      "amber-accent-2": {
+        "role": "secondary",
+        "displayName": "Diff Coral (Amber)",
+        "canonical": "#e06c75",
+        "cssVar": "--sv-accent-2",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#230002",
+          "#50000c",
+          "#7a0422",
+          "#a23442",
+          "#c75660",
+          "#ee7881",
+          "#ffa7ac",
+          "#ffe2e3"
+        ]
+      },
+      "amber-accent-rust": {
+        "role": "tertiary",
+        "displayName": "String Rust (Amber)",
+        "canonical": "#ce9178",
+        "cssVar": "--sv-accent-rust",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#210000",
+          "#431200",
+          "#632f18",
+          "#875039",
+          "#aa7058",
+          "#ce9178",
+          "#f6b69c",
+          "#ffe5d4"
+        ]
+      },
+      "amber-mix-target": {
+        "role": "utility",
+        "displayName": "Hover Mix Target (Amber)",
+        "canonical": "#ffffff",
+        "cssVar": "--sv-mix-target",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#606060",
+          "#808080",
+          "#a1a1a1",
+          "#c7c7c7",
+          "#eeeeee"
+        ]
+      },
+      "amber-success": {
+        "role": "status",
+        "displayName": "Pass Green (Amber)",
+        "canonical": "#86b86b",
+        "cssVar": "--sv-success",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#001000",
+          "#072d00",
+          "#1f4c00",
+          "#406f23",
+          "#609044",
+          "#80b265",
+          "#a5d98a",
+          "#ccffb0"
+        ]
+      },
+      "amber-error": {
+        "role": "status",
+        "displayName": "Fault Red (Amber)",
+        "canonical": "#e4635a",
+        "cssVar": "--sv-error",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#240000",
+          "#510000",
+          "#800002",
+          "#a92c29",
+          "#cf5049",
+          "#f67369",
+          "#ffa99e",
+          "#ffe3de"
+        ]
+      },
+      "amber-warning": {
+        "role": "status",
+        "displayName": "Caution Orange (Amber)",
+        "canonical": "#e08a2b",
+        "cssVar": "--sv-warning",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#1a0400",
+          "#3e1800",
+          "#652f00",
+          "#934b00",
+          "#bb6800",
+          "#e08a2b",
+          "#ffb158",
+          "#ffe6c5"
+        ]
+      },
+      "amber-info": {
+        "role": "status",
+        "displayName": "Note Blue (Amber)",
+        "canonical": "#6fa8c7",
+        "cssVar": "--sv-info",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#000d1e",
+          "#002942",
+          "#034661",
+          "#2f6784",
+          "#5088a6",
+          "#71aac9",
+          "#96d0f1",
+          "#ccf6ff"
+        ]
+      },
+      "amber-syn-keyword": {
+        "role": "syntax",
+        "displayName": "Syntax Keyword (Amber)",
+        "canonical": "#6ea7dd",
+        "cssVar": "--sv-syn-keyword",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#000929",
+          "#002451",
+          "#004271",
+          "#2c6496",
+          "#4d85b9",
+          "#6ea7dd",
+          "#93cdff",
+          "#d7f2ff"
+        ]
+      },
+      "amber-syn-string": {
+        "role": "syntax",
+        "displayName": "Syntax String (Amber)",
+        "canonical": "#d29a6a",
+        "cssVar": "--sv-syn-string",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#1b0400",
+          "#3e1700",
+          "#613200",
+          "#865322",
+          "#a87343",
+          "#cc9464",
+          "#f4ba89",
+          "#ffe6c7"
+        ]
+      },
+      "amber-syn-var": {
+        "role": "syntax",
+        "displayName": "Syntax Variable (Amber)",
+        "canonical": "#9ec7e8",
+        "cssVar": "--sv-syn-var",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#000c23",
+          "#002740",
+          "#1e435f",
+          "#3f6582",
+          "#5e85a4",
+          "#7fa7c7",
+          "#a4cdee",
+          "#d3f3ff"
+        ]
+      },
+      "amber-syn-func": {
+        "role": "syntax",
+        "displayName": "Syntax Function (Amber)",
+        "canonical": "#d9c78a",
+        "cssVar": "--sv-syn-func",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#120a00",
+          "#302200",
+          "#4e3e00",
+          "#705f23",
+          "#907f44",
+          "#b2a165",
+          "#d9c78a",
+          "#ffeeb0"
+        ]
+      },
+      "amber-syn-comment": {
+        "role": "syntax",
+        "displayName": "Syntax Comment (Amber)",
+        "canonical": "#8faf72",
+        "cssVar": "--sv-syn-comment",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#031000",
+          "#132c00",
+          "#2e490c",
+          "#4e6b31",
+          "#6d8b50",
+          "#8eae71",
+          "#b3d495",
+          "#d9fcbb"
+        ]
+      },
+      "amber-syn-number": {
+        "role": "syntax",
+        "displayName": "Syntax Number (Amber)",
+        "canonical": "#b3c99a",
+        "cssVar": "--sv-syn-number",
+        "theme": "amber",
+        "inFrontmatter": false,
+        "tonalRamp": [
+          "#040f00",
+          "#1a2a00",
+          "#35461d",
+          "#55683d",
+          "#74885c",
+          "#95aa7c",
+          "#bad0a1",
+          "#e1f8c7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Heading level 1."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Heading level 2."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Heading level 3."
+      },
+      "title-small": {
+        "displayName": "Title Small",
+        "purpose": "Heading level 4; modal and sheet titles use this size at 600."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default reading text."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Dense UI: inputs, selects, tabs, table cells, alerts, modal bodies."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, hints, tooltips."
+      },
+      "label-caps": {
+        "displayName": "Label Caps",
+        "purpose": "Table headers, uppercase."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "CodeBlock body and gutter; 1.7 leading keeps rows aligned."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "StatCard values with tabular numbers."
+      },
+      "mono-small": {
+        "displayName": "Mono Small",
+        "purpose": "Badges, keycaps, file names, timestamps."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sv-shadow-md",
+        "value": "0 4px 12px rgb(0 0 0 / 0.35)",
+        "purpose": "Lifted: elevated cards, modals, tooltips."
+      },
+      {
+        "name": "sv-shadow-sm",
+        "value": "0 1px 2px rgb(0 0 0 / 0.3)",
+        "purpose": "Subtle: defined for consumers; no core component applies it."
+      },
+      {
+        "name": "sheet-edge",
+        "value": "-8px 0 28px rgba(0, 0, 0, 0.4)",
+        "purpose": "Directional shadow from a right sheet (mirrored for left)."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px color-mix(in oklab, var(--sv-accent), transparent 78%)",
+        "purpose": "Inputs and selects on focus."
+      },
+      {
+        "name": "check-halo",
+        "value": "0 0 0 4px color-mix(in oklab, var(--sv-accent), transparent 80%)",
+        "purpose": "Checked checkboxes and radios."
+      },
+      {
+        "name": "scrim-modal",
+        "value": "rgba(0, 0, 0, 0.55)",
+        "purpose": "Background behind modals."
+      },
+      {
+        "name": "scrim-sheet",
+        "value": "rgba(0, 0, 0, 0.42) + backdrop-filter: blur(8px)",
+        "purpose": "Background behind sheets."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": "0.12s ease",
+        "purpose": "Default state change: button fills, borders, focus halos, tab color, tooltip fade."
+      },
+      {
+        "name": "toggle",
+        "value": "0.15s ease",
+        "purpose": "Switch track color and knob slide."
+      },
+      {
+        "name": "spring",
+        "value": "0.18s cubic-bezier(0.2, 0.9, 0.3, 1.3)",
+        "purpose": "Checkbox and radio fill and mark overshoot only."
+      },
+      {
+        "name": "crumb",
+        "value": "0.25s cubic-bezier(0.445, 0.05, 0.55, 0.95)",
+        "purpose": "Breadcrumb fill and label color."
+      },
+      {
+        "name": "progress-fill",
+        "value": "width 0.2s ease",
+        "purpose": "Determinate progress; removed under reduced motion."
+      },
+      {
+        "name": "spin",
+        "value": "0.7s linear infinite",
+        "purpose": "Spinner and timeline pending spinner; stopped under reduced motion."
+      },
+      {
+        "name": "progress-sweep",
+        "value": "1.2s ease-in-out infinite",
+        "purpose": "Indeterminate progress; stopped under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "zIndex": [
+      {
+        "name": "base",
+        "value": "0"
+      },
+      {
+        "name": "elevated",
+        "value": "10"
+      },
+      {
+        "name": "sticky",
+        "value": "100"
+      },
+      {
+        "name": "dropdown",
+        "value": "1000"
+      },
+      {
+        "name": "overlay",
+        "value": "2000"
+      }
+    ],
+    "fontWeights": {
+      "normal": 400,
+      "medium": 550,
+      "semibold": 600,
+      "bold": 650
+    },
+    "optInSystems": {
+      "vermis": {
+        "northStar": "The Illuminated Volume",
+        "import": [
+          "@svnbjrn/design/vermis",
+          "@svnbjrn/design/vermis/styles.css"
+        ],
+        "tokenPrefix": "--layform-",
+        "colors": {
+          "register-body": "#f0e6d2",
+          "register-panel": "#d8cfb8",
+          "register-rule": "#c9bfa0",
+          "ink": "#1c1c1c",
+          "threshold-bg": "#0a0a0a",
+          "accent": "#c0432c",
+          "accent-detail": "#e8604f",
+          "accent-large": "#8b3a2a",
+          "accent-secondary": "#1f3d1f",
+          "status-error": "#a52a2a",
+          "status-success": "#3a4a2f",
+          "status-draft": "#8b6f47",
+          "status-deprecated": "#7a1f1f"
+        },
+        "typography": {
+          "display": "'Inter Variable', Inter",
+          "reading": "'Inter Variable', Inter",
+          "marginalia": "Iosevka",
+          "headings": [
+            {
+              "level": 1,
+              "size": "2.5rem",
+              "weight": 800,
+              "tracking": "0.02em"
+            },
+            {
+              "level": 2,
+              "size": "1.875rem",
+              "weight": 700,
+              "tracking": "0.01em"
+            },
+            {
+              "level": 3,
+              "size": "1.5rem",
+              "weight": 600,
+              "tracking": "0em"
+            },
+            {
+              "level": 4,
+              "size": "1.125rem",
+              "weight": 600,
+              "tracking": "0em"
+            }
+          ],
+          "lineHeight": {
+            "reading": 1.55,
+            "display": 1.15
+          },
+          "weights": {
+            "body": 400,
+            "strong": 500
+          }
+        },
+        "spacing": [
+          "0",
+          "0.5rem",
+          "1rem",
+          "1.5rem",
+          "2rem",
+          "3rem",
+          "4rem",
+          "6rem"
+        ],
+        "borders": {
+          "hairline": "1px",
+          "thin": "2px",
+          "medium": "3px",
+          "heavy": "5px"
+        },
+        "radius": {
+          "none": "0",
+          "panel": "8px"
+        },
+        "effects": {
+          "taperLength": "2rem",
+          "textureOpacityEdgeOnly": 0.35,
+          "textureOpacityWithText": 0.12
+        }
+      },
+      "carter": {
+        "northStar": "The Case File",
+        "import": [
+          "@svnbjrn/design/carter",
+          "@svnbjrn/design/carter/styles.css"
+        ],
+        "tokenPrefix": "--carter-",
+        "modes": {
+          "field": {
+            "bg": "#0e1310",
+            "bg-sunk": "#0a0d0b",
+            "surface": "#14110f",
+            "surface-raise": "#1c211d",
+            "text": "#ecece7",
+            "text-muted": "#b3ab98",
+            "text-faint": "#857e6f",
+            "border": "#3a3e33",
+            "border-strong": "#676c5b",
+            "primary": "#2a6f6b",
+            "primary-ink": "#f4f2ec",
+            "primary-soft": "#0c2422",
+            "warning": "#e8b32d",
+            "danger": "#984d40",
+            "stamp": "#c0685a",
+            "link": "#f2cf6b",
+            "focus": "#e8b32d",
+            "classified": "#0a0d0b"
+          },
+          "dossier": {
+            "bg": "#ecece7",
+            "bg-sunk": "#e0dccf",
+            "surface": "#f4f2ec",
+            "surface-raise": "#fbfaf5",
+            "text": "#14110f",
+            "text-muted": "#514d43",
+            "text-faint": "#7a7365",
+            "border": "#c3bca9",
+            "border-strong": "#857d6c",
+            "primary": "#14403e",
+            "primary-ink": "#f4f2ec",
+            "primary-soft": "#d5ddd7",
+            "warning": "#a97f2c",
+            "danger": "#5f2115",
+            "stamp": "#5f2115",
+            "link": "#5f2115",
+            "focus": "#5f2115",
+            "classified": "#0e1310"
+          }
+        },
+        "phosphor": {
+          "base": "#33ff9a",
+          "dim": "#1f9d63"
+        },
+        "typography": {
+          "reading": "'Anonymous Pro'",
+          "display": "Oswald",
+          "serif": "Spectral",
+          "headings": [
+            {
+              "level": 1,
+              "size": "3.75rem",
+              "weight": 700,
+              "tracking": "0.02em"
+            },
+            {
+              "level": 2,
+              "size": "2.5rem",
+              "weight": 700,
+              "tracking": "0.02em"
+            },
+            {
+              "level": 3,
+              "size": "1.75rem",
+              "weight": 700,
+              "tracking": "0.03em"
+            },
+            {
+              "level": 4,
+              "size": "1.25rem",
+              "weight": 500,
+              "tracking": "0.06em"
+            }
+          ],
+          "lineHeight": {
+            "tight": 1.15,
+            "body": 1.55
+          },
+          "tracking": {
+            "label": "0.18em",
+            "button": "0.14em"
+          }
+        },
+        "spacing": [
+          "0",
+          "0.25rem",
+          "0.5rem",
+          "0.75rem",
+          "1rem",
+          "1.5rem",
+          "2rem",
+          "3rem",
+          "4rem",
+          "6rem"
+        ],
+        "borders": {
+          "hair": "1px",
+          "rule": "2px",
+          "heavy": "3px",
+          "slab": "5px"
+        },
+        "radius": {
+          "none": "0",
+          "sm": "1px",
+          "md": "2px",
+          "panel": "4px"
+        },
+        "motion": {
+          "fast": "90ms",
+          "medium": "180ms",
+          "easeOut": "cubic-bezier(0.16, 1, 0.3, 1)"
+        },
+        "effects": {
+          "grainOpacity": 0.06,
+          "scanlineOpacity": 0.28,
+          "tapeOpacity": 0.55,
+          "photoRotate": "-1.5deg"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one lit action on a view: teal fill, ink text.",
+      "html": "<button class=\"ds-btn-primary\">Ship it</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--sv-font-sans, Inter, system-ui, sans-serif); font-weight: var(--sv-font-weight-medium, 550); font-size: 1rem; line-height: 1; padding: 0.5rem 1rem; border: 1px solid transparent; border-radius: var(--sv-radius-md, 6px); background: var(--sv-accent, #4ec9b0); color: var(--sv-bg, #191919); cursor: pointer; transition: background-color 0.12s ease, border-color 0.12s ease; } .ds-btn-primary:hover { background: color-mix(in oklab, var(--sv-accent, #4ec9b0), var(--sv-mix-target, #ffffff) 15%); } .ds-btn-primary:focus-visible { outline: 2px solid var(--sv-accent, #4ec9b0); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary actions that should not compete with the teal primary.",
+      "html": "<button class=\"ds-btn-ghost\">Cancel</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--sv-font-sans, Inter, system-ui, sans-serif); font-weight: var(--sv-font-weight-medium, 550); font-size: 1rem; line-height: 1; padding: 0.5rem 1rem; border: 1px solid var(--sv-border, #3c3c3c); border-radius: var(--sv-radius-md, 6px); background: transparent; color: var(--sv-text, #d4d4d4); cursor: pointer; transition: background-color 0.12s ease, border-color 0.12s ease; } .ds-btn-ghost:hover { background: var(--sv-surface-2, #252526); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--sv-accent, #4ec9b0); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labeled field on Panel Gray; teal border and halo on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Hostname</span><input class=\"ds-input\" placeholder=\"pve.s8n.is\" /><span class=\"ds-field-hint\">Tailscale name or IP</span></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 0.5rem; } .ds-field-label { font-family: var(--sv-font-sans, Inter, system-ui, sans-serif); font-size: 0.75rem; color: var(--sv-text-muted, #9a9a9a); } .ds-field-hint { font-family: var(--sv-font-sans, Inter, system-ui, sans-serif); font-size: 0.75rem; color: var(--sv-text-faint, #858585); } .ds-input { width: 100%; box-sizing: border-box; background: var(--sv-surface-1, #1e1e1e); border: 1px solid var(--sv-border, #3c3c3c); border-radius: var(--sv-radius-md, 6px); color: var(--sv-text, #d4d4d4); font-family: var(--sv-font-sans, Inter, system-ui, sans-serif); font-size: 0.875rem; padding: 0.5rem 0.75rem; outline: none; transition: border-color 0.12s ease, box-shadow 0.12s ease; } .ds-input::placeholder { color: var(--sv-text-faint, #858585); } .ds-input:hover { border-color: var(--sv-text-faint, #858585); } .ds-input:focus-visible { border-color: var(--sv-accent, #4ec9b0); box-shadow: 0 0 0 3px color-mix(in oklab, var(--sv-accent, #4ec9b0), transparent 78%); }"
+    },
+    {
+      "name": "Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Mono status chip; tones recolor text and border, never the fill.",
+      "html": "<span class=\"ds-badge\">v0.0.0</span> <span class=\"ds-badge ds-badge--success\">passing</span> <span class=\"ds-badge ds-badge--error\">failing</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; padding: 0.1em 0.55em; font-family: var(--sv-font-mono, Iosevka, ui-monospace, 'Courier New', monospace); font-size: 0.75rem; line-height: 1.5; border-radius: var(--sv-radius-sm, 4px); border: 1px solid var(--sv-border, #3c3c3c); color: var(--sv-text, #d4d4d4); background: var(--sv-surface-2, #252526); } .ds-badge--success { color: var(--sv-success, #74a55e); border-color: var(--sv-success, #74a55e); } .ds-badge--error { color: var(--sv-error, #ff5b48); border-color: var(--sv-error, #ff5b48); }"
+    },
+    {
+      "name": "NavBar",
+      "kind": "nav",
+      "refersTo": "navbar",
+      "description": "Sticky Panel Gray bar with a bottom hairline and right-aligned teal links.",
+      "html": "<nav class=\"ds-navbar\"><span class=\"ds-navbar-brand\">svnbjrn</span><div class=\"ds-navbar-links\"><a class=\"ds-link\" href=\"#\">Docs</a><a class=\"ds-link\" href=\"#\">Tokens</a><a class=\"ds-link\" href=\"#\">Themes</a></div></nav>",
+      "css": ".ds-navbar { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; background: var(--sv-surface-1, #1e1e1e); border-bottom: 1px solid var(--sv-border, #3c3c3c); } .ds-navbar-brand { font-family: var(--sv-font-sans, Inter, system-ui, sans-serif); font-weight: var(--sv-font-weight-bold, 650); color: var(--sv-text-strong, #f5f5f5); } .ds-navbar-links { display: flex; gap: 1rem; margin-inline-start: auto; } .ds-link { font-family: var(--sv-font-sans, Inter, system-ui, sans-serif); color: var(--sv-accent, #4ec9b0); text-decoration: none; border-bottom: 1px solid transparent; } .ds-link:hover { border-bottom-color: color-mix(in oklab, var(--sv-accent, #4ec9b0), transparent 50%); } .ds-link:focus-visible { outline: 2px solid var(--sv-accent, #4ec9b0); outline-offset: 2px; border-radius: var(--sv-radius-sm, 4px); }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat Panel Gray container with a Raised Gray header band; no shadow at rest.",
+      "html": "<article class=\"ds-card\"><header class=\"ds-card-header\">Deploy target</header><div class=\"ds-card-body\">Hairlines and tonal steps carry structure. A shadow means the element floats.</div></article>",
+      "css": ".ds-card { background: var(--sv-surface-1, #1e1e1e); border: 1px solid var(--sv-border, #3c3c3c); border-radius: var(--sv-radius-lg, 10px); color: var(--sv-text, #d4d4d4); overflow: hidden; font-family: var(--sv-font-sans, Inter, system-ui, sans-serif); font-size: 0.875rem; line-height: 1.5; transition: border-color 0.12s ease; } .ds-card:hover { border-color: var(--sv-text-faint, #858585); } .ds-card:focus-within { border-color: var(--sv-accent, #4ec9b0); } .ds-card-header { padding: 0.75rem 1rem; background: var(--sv-surface-2, #252526); border-bottom: 1px solid var(--sv-border, #3c3c3c); color: var(--sv-text-strong, #f5f5f5); font-weight: var(--sv-font-weight-semibold, 600); } .ds-card-body { padding: 1rem; }"
+    },
+    {
+      "name": "StatCard",
+      "kind": "custom",
+      "refersTo": "statcard-value",
+      "description": "A figure in Iosevka with tabular numbers over a muted sans label.",
+      "html": "<div class=\"ds-statcard\"><span class=\"ds-statcard-value\">128</span><span class=\"ds-statcard-label\">Deploys</span></div>",
+      "css": ".ds-statcard { display: inline-flex; flex-direction: column; gap: 0.25rem; padding: 1rem; background: var(--sv-surface-1, #1e1e1e); border: 1px solid var(--sv-border, #3c3c3c); border-radius: var(--sv-radius-lg, 10px); } .ds-statcard-value { font-family: var(--sv-font-mono, Iosevka, ui-monospace, 'Courier New', monospace); font-size: 2.074rem; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--sv-accent-2, #e06c75); } .ds-statcard-label { font-family: var(--sv-font-sans, Inter, system-ui, sans-serif); font-size: 0.875rem; color: var(--sv-text-muted, #9a9a9a); }"
+    },
+    {
+      "name": "CodeBlock",
+      "kind": "custom",
+      "refersTo": "codeblock",
+      "description": "The signature component: pre-tokenized code on Inset Gray with caption, copy, and gutter.",
+      "html": "<figure class=\"ds-code\"><figcaption class=\"ds-code-caption\"><span class=\"ds-code-name\">demo.ts</span><button class=\"ds-code-copy\">Copy</button></figcaption><div class=\"ds-code-body\"><ol class=\"ds-code-gutter\"><li>1</li><li>2</li></ol><pre class=\"ds-code-pre\"><code><span class=\"ds-tok-keyword\">const</span> <span class=\"ds-tok-var\">deploys</span> = <span class=\"ds-tok-number\">128</span>;\n<span class=\"ds-tok-func\">ship</span>(<span class=\"ds-tok-string\">'pve'</span>); <span class=\"ds-tok-comment\">// done</span></code></pre></div></figure>",
+      "css": ".ds-code { margin: 0; background: var(--sv-surface-3, #2d2d2d); border: 1px solid var(--sv-border, #3c3c3c); border-radius: var(--sv-radius-md, 6px); overflow: hidden; } .ds-code-caption { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--sv-border, #3c3c3c); background: var(--sv-surface-2, #252526); } .ds-code-name { font-family: var(--sv-font-mono, Iosevka, ui-monospace, 'Courier New', monospace); font-size: 0.75rem; color: var(--sv-text-muted, #9a9a9a); } .ds-code-copy { font-family: var(--sv-font-sans, Inter, system-ui, sans-serif); font-size: 0.75rem; color: var(--sv-text-muted, #9a9a9a); background: transparent; border: 1px solid var(--sv-border, #3c3c3c); border-radius: var(--sv-radius-sm, 4px); padding: 0.1em 0.5em; cursor: pointer; } .ds-code-copy:hover { color: var(--sv-accent, #4ec9b0); border-color: var(--sv-accent, #4ec9b0); } .ds-code-copy:focus-visible { outline: 2px solid var(--sv-accent, #4ec9b0); outline-offset: 2px; } .ds-code-body { display: grid; grid-template-columns: auto 1fr; } .ds-code-gutter { margin: 0; padding: 1rem 0.5rem 1rem 0.75rem; list-style: none; text-align: right; font-family: var(--sv-font-mono, Iosevka, ui-monospace, 'Courier New', monospace); font-size: 0.875rem; line-height: 1.7; color: var(--sv-text-muted, #9a9a9a); background: var(--sv-surface-2, #252526); border-right: 1px solid var(--sv-border, #3c3c3c); user-select: none; } .ds-code-gutter li { min-width: 2ch; } .ds-code-pre { margin: 0; padding: 1rem; overflow-x: auto; font-family: var(--sv-font-mono, Iosevka, ui-monospace, 'Courier New', monospace); font-size: 0.875rem; line-height: 1.7; color: var(--sv-text, #d4d4d4); } .ds-code-pre code { font: inherit; } .ds-tok-keyword { color: var(--sv-syn-keyword, #569cd6); } .ds-tok-string { color: var(--sv-syn-string, #ce9178); } .ds-tok-var { color: var(--sv-syn-var, #9cdcfe); } .ds-tok-func { color: var(--sv-syn-func, #dcdcaa); } .ds-tok-comment { color: var(--sv-syn-comment, #74a55e); } .ds-tok-number { color: var(--sv-syn-number, #b5cea8); }"
+    },
+    {
+      "name": "Vermis Card (plain)",
+      "kind": "card",
+      "refersTo": "vermis",
+      "description": "Opt-in Vermis: parchment body register with a hairline ink border and 8px panel radius.",
+      "html": "<article class=\"ds-vermis-card\"><strong class=\"ds-vermis-card-heading\">The Descent</strong><p class=\"ds-vermis-card-body\">Reading ink on body parchment. Rubric red stays on small elements.</p><button class=\"ds-vermis-btn\">Descend</button></article>",
+      "css": ".ds-vermis-card { display: grid; gap: 1rem; padding: 1.5rem; border-radius: 8px; background: #f0e6d2; border: 1px solid #1c1c1c; color: #1c1c1c; font-family: 'Inter Variable', Inter, system-ui, sans-serif; line-height: 1.55; } .ds-vermis-card-heading { font-weight: 500; } .ds-vermis-card-body { margin: 0; } .ds-vermis-btn { justify-self: start; font-family: 'Inter Variable', Inter, system-ui, sans-serif; font-weight: 600; font-size: 1.125em; line-height: 1; padding: 1rem 2rem; border: 1px solid transparent; border-radius: 8px; background: #c0432c; color: #f0e6d2; cursor: pointer; transition: background-color 0.12s ease; } .ds-vermis-btn:hover { background: color-mix(in oklab, #c0432c, #1c1c1c 10%); } .ds-vermis-btn:focus-visible { outline: 2px solid #1c1c1c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Carter CaseFile",
+      "kind": "custom",
+      "refersTo": "carter",
+      "description": "Opt-in Carter (field mode): trapezoid folder tab over a sheet with a 5px teal slab.",
+      "html": "<section class=\"ds-casefile\"><span class=\"ds-casefile-tab\">Case 0451</span><div class=\"ds-casefile-sheet\"><p class=\"ds-casefile-body\">Subject last seen near the Delta relay.</p><button class=\"ds-carter-btn\">Open file</button></div></section>",
+      "css": ".ds-casefile { display: flex; flex-direction: column; } .ds-casefile-tab { align-self: flex-start; font-family: 'Anonymous Pro', 'Courier New', ui-monospace, monospace; font-weight: 700; font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.35em 1em 0.55em; clip-path: polygon(0 0, 100% 0, 92% 100%, 0% 100%); margin-bottom: -1px; color: #f4f2ec; background: #2a6f6b; } .ds-casefile-sheet { background: #14110f; border-top: 5px solid #2a6f6b; border-radius: 0 4px 4px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28); padding: 1.5rem; color: #ecece7; font-family: 'Anonymous Pro', 'Courier New', ui-monospace, monospace; line-height: 1.55; } .ds-casefile-body { margin: 0 0 1rem; } .ds-carter-btn { font-family: 'Anonymous Pro', 'Courier New', ui-monospace, monospace; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; line-height: 1; font-size: 0.75rem; padding: 0.55em 1.1em; color: #f4f2ec; background: #2a6f6b; border: 2px solid #2a6f6b; border-radius: 2px; cursor: pointer; transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1), background 90ms ease, border-color 90ms ease; } .ds-carter-btn:hover { filter: brightness(1.12); } .ds-carter-btn:active { transform: translate(1px, 1px); } .ds-carter-btn:focus-visible { outline: 2px solid #e8b32d; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Editor After Dark",
+    "overview": "The core system is a code editor at night. Its near-black ramp comes straight from VS Code Dark+, its syntax colors are first-class tokens rather than a highlighter's private palette, and Iosevka carries code, figures, and keycaps as a deliberate voice. The screen stays quiet so one teal accent can be lit. Changing the light does not break the metaphor: the light theme is ink on warm manual paper, and the amber theme is the same editor under a sodium lamp.\n\nComponents behave like a precise instrument. Surfaces are flat and separated by hairlines, spacing runs on a tight 4px rhythm, figures are tabular, and state changes land in about 120ms. The few tactile moments (a springy checkmark, a skewed breadcrumb, a keycap's heavier bottom edge) are exceptions, not a vocabulary to extend. Readability is built into the palette rather than audited afterward: token values carry their contrast reasons, and palette tests enforce WCAG 2 AA on the pairs components actually render.\n\nThe system rejects four looks by name: SaaS gradient gloss, the neon hacker cliché, stock framework defaults, and pure black-and-white glare. Two opt-in design languages, Vermis and Carter, are documented in their own sections at the end. They share no tokens with core, and opting into one never restyles core components.",
+    "keyCharacteristics": [
+      "Near-black editor ramp, warm paper light theme, sodium-amber dark variant.",
+      "One lit interactive accent (teal); coral is reserved for a single emphasis or the unavailable state.",
+      "Inter for words, Iosevka for anything counted, copied, or read character by character.",
+      "Flat at rest: hairlines and tonal steps carry structure; shadows mean something floats.",
+      "Three radii, a 4px spacing rhythm, and 120ms state transitions.",
+      "Every value is a `--sv-*` token layered `sv.base < sv.theme < sv.world < sv.user`."
+    ],
+    "rules": [
+      {
+        "name": "The One Lit Accent Rule",
+        "body": "Teal is the only interactive color. Everything clickable, focused, checked, or current speaks teal, and nothing decorative does.",
+        "section": "colors"
+      },
+      {
+        "name": "The Coral Reservation Rule",
+        "body": "Coral carries at most one emphasis per view, a second data series, or the unavailable state on a disabled choice. The unavailable meaning is locked.",
+        "section": "colors"
+      },
+      {
+        "name": "The Contrast Has Receipts Rule",
+        "body": "A color changes only together with its contrast reason. Pass Green is #74a55e because VS Code's #6a9955 reached only 4.13:1 on the code background; the palette tests reject any pairing below WCAG 2 AA.",
+        "section": "colors"
+      },
+      {
+        "name": "The 650 Bold Rule",
+        "body": "Bold is 650 on Inter's variable axis, lighter than the 700 keyword. Medium is 550 (buttons, active tabs) and semibold is 600 (dialog titles, table headers, alert titles, avatars). Use the weight tokens, never CSS weight keywords.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Counts Rule",
+        "body": "Code, numbers, IDs, file names, timestamps, and key names set in Iosevka. Numbers that line up in columns or tiles use tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Locked Grid Rule",
+        "body": "Themes and worlds may restyle color, font families, font weights, and radius. They never change breakpoints or z-index.",
+        "section": "layout"
+      },
+      {
+        "name": "The Borders Before Shadows Rule",
+        "body": "Hairlines and tonal steps separate everything at rest. A shadow is a claim that the element floats; do not spend one on a resting card or a button.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Three Radii Rule",
+        "body": "4px for parts, 6px for controls, 10px for containers. Anything rounder must be a circle or a pill because it represents a physical object.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Two Inks Rule",
+        "body": "Near-black is either reading ink on parchment or a threshold background. Never use the same ink as both foreground and background in one context.",
+        "section": "vermis"
+      },
+      {
+        "name": "The Size-Bound Accent Rule",
+        "body": "Rubric Red at full saturation belongs to small elements. Large fills step down to Banner Red.",
+        "section": "vermis"
+      },
+      {
+        "name": "The Case Colors Rule",
+        "body": "Teal files the case, amber warns, and oxblood marks danger and stamps. In the field, links and focus glow amber; in the dossier, they take oxblood ink.",
+        "section": "carter"
+      }
+    ],
+    "dos": [
+      "**Do** style only through `--sv-*` tokens and component props; select a built-in theme with `data-theme=\"dark\"`, `\"light\"`, or `\"amber\"` on a root element, and override tokens in `@layer sv.user` or unlayered CSS.",
+      "**Do** keep Syntax Teal as the one interactive color: links, focus, primary actions, checked and current states.",
+      "**Do** derive hover fills with `color-mix(in oklab, <fill>, var(--sv-mix-target) 15%)` so the same rule lightens in dark themes and darkens on paper.",
+      "**Do** mark keyboard focus with `:focus-visible` and a 2px solid teal outline at 2px offset (inset 2px inside tab strips).",
+      "**Do** set code, figures, IDs, file names, timestamps, and key names in Iosevka, with tabular figures for aligned numbers.",
+      "**Do** separate surfaces with 1px hairlines and the Editor Ink → Panel Gray → Raised Gray → Inset Gray steps, and reserve the Lifted shadow for elevated cards, modals, and tooltips.",
+      "**Do** hold every text pairing at WCAG 2 AA on the surface it actually sits on; use Muted Ink, not Faint Ink, on Raised Gray and deeper.",
+      "**Do** stop continuous or springy motion under `prefers-reduced-motion: reduce`. Progress, Spinner, and Timeline do this today; the checkbox, radio, switch, and breadcrumb transitions do not yet."
+    ],
+    "donts": [
+      "**Don't** use SaaS gradient gloss: purple-blue gradients, glassy cards, soft glow shadows, or hero blobs.",
+      "**Don't** bring the neon hacker cliché into core: matrix green on black, glitch effects, scanlines, or cyberpunk neon. Carter's phosphor terminal is the only scoped exception.",
+      "**Don't** ship stock framework defaults: default blue buttons, pills on everything, or heavy drop shadows.",
+      "**Don't** paint pure #000000 grounds or #ffffff paper; the grounds are Editor Ink (#191919), Manual Paper (#f1e7c4), and #0f0e0d under amber.",
+      "**Don't** spend coral on anything but one emphasis per view, a second data series, or the unavailable state.",
+      "**Don't** hardcode hex values or hand-pick hover colors in component CSS. The known literals today are white danger-button text and the overlay scrim and shadow alphas.",
+      "**Don't** use the 700 weight keyword for bold; bold is 650.",
+      "**Don't** let Vermis `--layform-*` or Carter `--carter-*` tokens reach core components, and don't let either stylesheet restyle core.",
+      "**Don't** change breakpoints or z-index from a theme or world package."
+    ]
+  }
+}

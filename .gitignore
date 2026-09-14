@@ -20,3 +20,6 @@ screenshots/
 .ds-sync/
 ds-bundle/
 __pycache__/
+
+# Playwright MCP browser-tool output (console logs, page snapshots) — transient, not used by tests.
+.playwright-mcp/
