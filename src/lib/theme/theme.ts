@@ -7,11 +7,14 @@
 //    K-Means, …); only 6-digit hex colors for known token names pass. Anything
 //    else is rejected before it can reach a stylesheet (CSS injection guard).
 //  - Contrast by construction. Every text/background pairing the base palettes
-//    guarantee (see contrastGates) is re-checked on the merged palette; a theme
-//    that ships illegible text is not a theme, it's an issue list.
+//    guarantee (see contrastGates) is re-checked on the merged palette, and
+//    filled-button text is re-checked on each fill's hover mix (see
+//    hoverContrastGates); a theme that ships illegible text is not a theme,
+//    it's an issue list.
 import { dark, light } from '../tokens/palette.js';
 import type { Palette, TokenName } from '../tokens/palette.js';
 import { contrastRatio } from '../internal/contrast.js';
+import { mixOklab } from '../internal/color.js';
 import { SELECTOR_RE } from './css.js';
 
 /**
@@ -54,12 +57,38 @@ export const contrastGates: ReadonlyArray<{ fg: TokenName; bg: TokenName; min: n
   { fg: 'syn-number', bg: 'surface-3', min: 4.5 }
 ];
 
+/**
+ * Filled Button variants render `bg`-colored text on these fills, and hover
+ * mixes the fill toward `mix-target` (Button.svelte, Button.astro, and the QSS
+ * emitter). The rest state is already covered by the symmetric fill/`bg` pairs
+ * in contrastGates; these gates re-check the hover mix.
+ */
+export const hoverContrastGates: ReadonlyArray<{
+  fg: TokenName;
+  bg: TokenName;
+  mixTarget: TokenName;
+  mix: number;
+  min: number;
+}> = [
+  { fg: 'bg', bg: 'accent', mixTarget: 'mix-target', mix: 0.15, min: 4.5 },
+  { fg: 'bg', bg: 'accent-2', mixTarget: 'mix-target', mix: 0.15, min: 4.5 },
+  { fg: 'bg', bg: 'error', mixTarget: 'mix-target', mix: 0.15, min: 4.5 }
+];
+
 export type ThemeIssue =
   | { kind: 'unknown-token'; token: string }
   | { kind: 'invalid-color'; token: TokenName; value: string }
   | { kind: 'invalid-layer'; index: number }
   | { kind: 'missing-token'; token: TokenName }
-  | { kind: 'contrast'; fg: TokenName; bg: TokenName; ratio: number; min: number };
+  | {
+      kind: 'contrast';
+      fg: TokenName;
+      bg: TokenName;
+      ratio: number;
+      min: number;
+      /** Set when `bg` was checked as its hover mix (see hoverContrastGates). */
+      state?: 'hover';
+    };
 
 export interface Theme {
   /** The accepted overrides only — what themeCss emits. */
@@ -165,6 +194,17 @@ export function defineTheme(
     if (fgHex === undefined || bgHex === undefined) continue;
     const ratio = contrastRatio(fgHex, bgHex);
     if (ratio < min) issues.push({ kind: 'contrast', fg, bg, ratio, min });
+  }
+  for (const { fg, bg, mixTarget, mix, min } of hoverContrastGates) {
+    const fgHex = palette[fg];
+    const fillHex = palette[bg];
+    const targetHex = palette[mixTarget];
+    // A custom base may omit or malform these tokens. The issues above already
+    // name that, and mixing an unvalidated value would throw.
+    if (fgHex === undefined || fillHex === undefined || targetHex === undefined) continue;
+    if (!HEX.test(fgHex) || !HEX.test(fillHex) || !HEX.test(targetHex)) continue;
+    const ratio = contrastRatio(fgHex, mixOklab(fillHex, targetHex, mix));
+    if (ratio < min) issues.push({ kind: 'contrast', fg, bg, ratio, min, state: 'hover' });
   }
 
   return issues.length > 0 ? { ok: false, issues } : { ok: true, theme: { overrides: accepted, palette } };

@@ -68,6 +68,6 @@ export const Sheet = wrap('Sheet', SvSheet, ['children', 'footer']);
 
 // Theme-as-data spine — pure pass-through of the library's real compiled
 // theme API (plain functions and palette data; nothing to wrap).
-export { applyTheme, contrastGates, defineTheme, swapTheme, themeCss } from '../../dist/theme/theme.js';
+export { applyTheme, contrastGates, defineTheme, hoverContrastGates, swapTheme, themeCss } from '../../dist/theme/theme.js';
 export { contrastRatio } from '../../dist/internal/contrast.js';
 export { amber, dark, light } from '../../dist/tokens/palette.js';

@@ -46,7 +46,7 @@ const darkTokens: Record<TokenName, string> = {
   'accent-rust': '#ce9178',
   'mix-target': '#ffffff', // hover lightens in dark
   success: '#74a55e',
-  error: '#ff5b48',
+  error: '#ff4a01',
   warning: '#ffa500',
   info: '#6fa8c7',
   'syn-keyword': '#569cd6',
@@ -74,7 +74,7 @@ const lightTokens: Record<TokenName, string> = {
   'accent-rust': '#874a30',
   'mix-target': '#000000', // hover darkens in light
   success: '#086326',
-  error: '#9d2b20',
+  error: '#ab1c00',
   warning: '#7d4800',
   info: '#205d7d',
   'syn-keyword': '#274a86',
@@ -102,7 +102,7 @@ const amberTokens: Record<TokenName, string> = {
   'accent-rust': '#ce9178',
   'mix-target': '#ffffff', // hover lightens in dark
   success: '#86b86b',
-  error: '#e4635a',
+  error: '#e9583e', // Separated from accent-2 coral (ΔEOK 0.063, was 0.033 at #e4635a); AA (>=4.5:1) as text on bg and as bg text on the danger fill at rest and hover
   warning: '#e08a2b',
   info: '#6fa8c7',
   'syn-keyword': '#6ea7dd',

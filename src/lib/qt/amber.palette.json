@@ -56,11 +56,11 @@
   },
   "status": {
     "success": "#86b86b",
-    "error": "#e4635a",
+    "error": "#e9583e",
     "warning": "#e08a2b",
     "info": "#6fa8c7",
     "success-bg": "#1f231a",
-    "error-bg": "#2a1a18",
+    "error-bg": "#2b1915",
     "warning-bg": "#291e15",
     "info-bg": "#1c2124"
   }

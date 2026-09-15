@@ -32,8 +32,14 @@
         "$value": "#74a55e",
         "$description": "AA (>=4.5:1) on gray-750, the CodeBlock bg; VS Code's #6a9955 only hit 4.13"
       },
-      "red-400": { "$value": "#ff5b48" },
-      "red-600": { "$value": "#9d2b20" },
+      "red-400": {
+        "$value": "#ff4a01",
+        "$description": "Separated from coral-300 (ΔEOK 0.101, was 0.071 at #ff5b48); AA (>=4.5:1) as text on gray-900 and as gray-900 text on the danger fill at rest and hover"
+      },
+      "red-600": {
+        "$value": "#ab1c00",
+        "$description": "Separated from coral-600 (ΔEOK 0.077, was 0.046 at #9d2b20); AA (>=4.5:1) as text on paper-100 through paper-400 and as paper-100 text on the danger fill at rest and hover"
+      },
       "orange-400": { "$value": "#ffa500" },
       "orange-700": { "$value": "#7d4800" },
       "paper-100": { "$value": "#f1e7c4" },

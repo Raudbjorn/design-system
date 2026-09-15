@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-09-13T21:19:08.354Z",
+  "generatedAt": "2026-09-15T08:31:54.764Z",
   "title": "Design System: @svnbjrn/design",
   "extensions": {
     "colorMeta": {
@@ -259,19 +259,19 @@
       "error": {
         "role": "status",
         "displayName": "Fault Red",
-        "canonical": "#ff5b48",
+        "canonical": "#ff4a01",
         "cssVar": "--sv-error",
         "theme": "dark",
         "inFrontmatter": true,
         "tonalRamp": [
-          "#240000",
-          "#510000",
-          "#830000",
-          "#b80000",
-          "#df3c2c",
-          "#ff634f",
-          "#ffa99a",
-          "#ffe3dc"
+          "#230000",
+          "#4f0000",
+          "#7e0000",
+          "#b51300",
+          "#e72f00",
+          "#ff6232",
+          "#ffab90",
+          "#ffe4d8"
         ]
       },
       "warning": {
@@ -673,19 +673,19 @@
       "light-error": {
         "role": "status",
         "displayName": "Fault Red (Paper)",
-        "canonical": "#9d2b20",
+        "canonical": "#ab1c00",
         "cssVar": "--sv-error",
         "theme": "light",
         "inFrontmatter": false,
         "tonalRamp": [
           "#240000",
           "#510000",
-          "#7d0000",
-          "#a53327",
-          "#cb5647",
-          "#f17868",
-          "#ffa99a",
-          "#ffe3dc"
+          "#830000",
+          "#af2207",
+          "#d64a32",
+          "#fd6e54",
+          "#ffaa96",
+          "#ffe4db"
         ]
       },
       "light-warning": {
@@ -1087,19 +1087,19 @@
       "amber-error": {
         "role": "status",
         "displayName": "Fault Red (Amber)",
-        "canonical": "#e4635a",
+        "canonical": "#e9583e",
         "cssVar": "--sv-error",
         "theme": "amber",
         "inFrontmatter": false,
         "tonalRamp": [
           "#240000",
           "#510000",
-          "#800002",
-          "#a92c29",
-          "#cf5049",
-          "#f67369",
-          "#ffa99e",
-          "#ffe3de"
+          "#830000",
+          "#b11e00",
+          "#d8482f",
+          "#ff6d52",
+          "#ffaa96",
+          "#ffe4db"
         ]
       },
       "amber-warning": {
@@ -1658,7 +1658,7 @@
       "refersTo": "badge",
       "description": "Mono status chip; tones recolor text and border, never the fill.",
       "html": "<span class=\"ds-badge\">v0.0.0</span> <span class=\"ds-badge ds-badge--success\">passing</span> <span class=\"ds-badge ds-badge--error\">failing</span>",
-      "css": ".ds-badge { display: inline-flex; align-items: center; padding: 0.1em 0.55em; font-family: var(--sv-font-mono, Iosevka, ui-monospace, 'Courier New', monospace); font-size: 0.75rem; line-height: 1.5; border-radius: var(--sv-radius-sm, 4px); border: 1px solid var(--sv-border, #3c3c3c); color: var(--sv-text, #d4d4d4); background: var(--sv-surface-2, #252526); } .ds-badge--success { color: var(--sv-success, #74a55e); border-color: var(--sv-success, #74a55e); } .ds-badge--error { color: var(--sv-error, #ff5b48); border-color: var(--sv-error, #ff5b48); }"
+      "css": ".ds-badge { display: inline-flex; align-items: center; padding: 0.1em 0.55em; font-family: var(--sv-font-mono, Iosevka, ui-monospace, 'Courier New', monospace); font-size: 0.75rem; line-height: 1.5; border-radius: var(--sv-radius-sm, 4px); border: 1px solid var(--sv-border, #3c3c3c); color: var(--sv-text, #d4d4d4); background: var(--sv-surface-2, #252526); } .ds-badge--success { color: var(--sv-success, #74a55e); border-color: var(--sv-success, #74a55e); } .ds-badge--error { color: var(--sv-error, #ff4a01); border-color: var(--sv-error, #ff4a01); }"
     },
     {
       "name": "NavBar",
@@ -1733,7 +1733,7 @@
       },
       {
         "name": "The Contrast Has Receipts Rule",
-        "body": "A color changes only together with its contrast reason. Pass Green is #74a55e because VS Code's #6a9955 reached only 4.13:1 on the code background; the palette tests reject any pairing below WCAG 2 AA.",
+        "body": "A color changes only together with its contrast reason. Pass Green is #74a55e because VS Code's #6a9955 reached only 4.13:1 on the code background, and Fault Red moved from #ff5b48 to #ff4a01 to stand apart from coral while staying AA as text and under Editor Ink on the danger fill. Palette tests reject any built-in pairing below WCAG 2 AA, including button text on every filled variant at rest and on hover.",
         "section": "colors"
       },
       {
@@ -1793,7 +1793,7 @@
       "**Don't** ship stock framework defaults: default blue buttons, pills on everything, or heavy drop shadows.",
       "**Don't** paint pure #000000 grounds or #ffffff paper; the grounds are Editor Ink (#191919), Manual Paper (#f1e7c4), and #0f0e0d under amber.",
       "**Don't** spend coral on anything but one emphasis per view, a second data series, or the unavailable state.",
-      "**Don't** hardcode hex values or hand-pick hover colors in component CSS. The known literals today are white danger-button text and the overlay scrim and shadow alphas.",
+      "**Don't** hardcode hex values or hand-pick hover colors in component CSS. The known literals today are the overlay scrim and shadow alphas.",
       "**Don't** use the 700 weight keyword for bold; bold is 650.",
       "**Don't** let Vermis `--layform-*` or Carter `--carter-*` tokens reach core components, and don't let either stylesheet restyle core.",
       "**Don't** change breakpoints or z-index from a theme or world package."

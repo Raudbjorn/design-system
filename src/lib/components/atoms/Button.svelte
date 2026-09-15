@@ -84,7 +84,7 @@
     border-color: var(--sv-border);
   }
   [data-variant='ghost']:hover { background: var(--sv-surface-2); }
-  [data-variant='danger'] { background: var(--sv-error); color: #fff; }
+  [data-variant='danger'] { background: var(--sv-error); color: var(--sv-bg); }
   [data-variant='danger']:hover {
     background: color-mix(in oklab, var(--sv-error), var(--sv-mix-target) 15%);
   }

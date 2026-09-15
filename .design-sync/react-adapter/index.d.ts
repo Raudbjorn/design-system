@@ -207,7 +207,15 @@ export type ThemeIssue =
   | { kind: 'invalid-color'; token: TokenName; value: string }
   | { kind: 'invalid-layer'; index: number }
   | { kind: 'missing-token'; token: TokenName }
-  | { kind: 'contrast'; fg: TokenName; bg: TokenName; ratio: number; min: number };
+  | {
+      kind: 'contrast';
+      fg: TokenName;
+      bg: TokenName;
+      ratio: number;
+      min: number;
+      /** Set when `bg` was checked as its hover mix (see hoverContrastGates). */
+      state?: 'hover';
+    };
 
 export interface Theme {
   /** The accepted overrides only — what themeCss emits. */
@@ -253,6 +261,17 @@ export declare function swapTheme(theme: Theme, options?: SwapThemeOptions): Pro
 
 /** The WCAG pairings every palette must satisfy (4.5:1 normal text, 3:1 UI). */
 export declare const contrastGates: ReadonlyArray<{ fg: TokenName; bg: TokenName; min: number }>;
+/**
+ * Hover gates for filled buttons: `fg` text on `bg` mixed `mix` toward `mixTarget`.
+ * A failure comes back as a `contrast` issue with `state: 'hover'`.
+ */
+export declare const hoverContrastGates: ReadonlyArray<{
+  fg: TokenName;
+  bg: TokenName;
+  mixTarget: TokenName;
+  mix: number;
+  min: number;
+}>;
 /** WCAG contrast ratio between two hex colors. */
 export declare const contrastRatio: (a: string, b: string) => number;
 

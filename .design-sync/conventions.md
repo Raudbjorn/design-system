@@ -30,7 +30,7 @@ activity → user-override). Render an accepted theme with
 `themeCss(theme, '.scope')` in a `<style>` tag, or `applyTheme(theme)`
 document-wide (returns a disposer; call client-side). `swapTheme` is
 `applyTheme` with a View Transitions crossfade. `dark`/`light`/`amber` export the
-built-in palettes as data; `contrastGates`/`contrastRatio` expose the checker.
+built-in palettes as data; `contrastGates`, `hoverContrastGates`, and `contrastRatio` expose the checker.
 
 ```jsx
 const world = defineTheme({ accent: '#ff9d45', 'accent-2': '#d96c5f' }); // ok over the dark base

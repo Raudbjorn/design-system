@@ -33,7 +33,14 @@ export { default as Breadcrumb } from './components/molecules/Breadcrumb.svelte'
 export { default as Modal } from './components/molecules/Modal.svelte';
 export { default as Sheet } from './components/molecules/Sheet.svelte';
 
-export { applyTheme, contrastGates, defineTheme, swapTheme, themeCss } from './theme/theme.js';
+export {
+  applyTheme,
+  contrastGates,
+  defineTheme,
+  hoverContrastGates,
+  swapTheme,
+  themeCss
+} from './theme/theme.js';
 export type {
   ApplyThemeOptions,
   DefineThemeOptions,

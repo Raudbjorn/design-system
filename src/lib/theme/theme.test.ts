@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { applyTheme, defineTheme, swapTheme, themeCss } from './theme';
+import { applyTheme, defineTheme, hoverContrastGates, swapTheme, themeCss } from './theme';
 import type { ThemeIssue } from './theme';
 import { dark } from '../tokens/palette';
 import type { Palette } from '../tokens/palette';
@@ -42,6 +42,39 @@ describe('defineTheme', () => {
   it('both built-in bases pass every component contrast gate', () => {
     expect(defineTheme({}, { base: 'dark' }).ok).toBe(true);
     expect(defineTheme({}, { base: 'light' }).ok).toBe(true);
+  });
+
+  it('gates hover text on every filled button variant', () => {
+    expect(hoverContrastGates.map(({ bg }) => bg)).toEqual(['accent', 'accent-2', 'error']);
+    for (const gate of hoverContrastGates) {
+      expect(gate).toMatchObject({ fg: 'bg', mixTarget: 'mix-target', mix: 0.15, min: 4.5 });
+    }
+  });
+
+  it('rejects a fill whose hover mix makes button text illegible even though the rest state passes', () => {
+    // Dark base with mix-target flipped to black, so hover darkens the fill toward bg.
+    // #009d89 clears 4.5:1 on bg, surface-1, and surface-2 at rest.
+    const result = defineTheme({ 'mix-target': '#000000', accent: '#009d89' });
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    const contrast = result.issues.filter(
+      (issue): issue is Extract<ThemeIssue, { kind: 'contrast' }> => issue.kind === 'contrast'
+    );
+    expect(contrast.filter((issue) => issue.state === undefined && issue.fg === 'accent')).toEqual([]);
+    const hover = contrast.find((issue) => issue.state === 'hover' && issue.bg === 'accent');
+    expect(hover).toMatchObject({ kind: 'contrast', fg: 'bg', bg: 'accent', min: 4.5, state: 'hover' });
+    expect(hover?.ratio).toBeLessThan(4.5);
+  });
+
+  it('skips hover gates for a malformed custom-base color instead of throwing', () => {
+    const customBase = { ...dark, 'mix-target': 'not-a-color' } as Palette;
+    const run = () => defineTheme({}, { base: customBase });
+    expect(run).not.toThrow();
+    const result = run();
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.issues).toContainEqual({ kind: 'invalid-color', token: 'mix-target', value: 'not-a-color' });
+    expect(result.issues.some((issue) => issue.kind === 'contrast' && issue.state === 'hover')).toBe(false);
   });
 
   it('reports an unknown token name', () => {

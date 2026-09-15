@@ -75,8 +75,8 @@
     },
     "error": {
       "type": "color",
-      "css": "#ff5b48",
-      "qt": "#ff5b48"
+      "css": "#ff4a01",
+      "qt": "#ff4a01"
     },
     "warning": {
       "type": "color",
@@ -309,8 +309,8 @@
     "accent-pressed": "#84d7c3",
     "accent-2-hover": "#e78389",
     "accent-2-pressed": "#ec9296",
-    "error-hover": "#ff7865",
-    "error-pressed": "#ff8a78",
+    "error-hover": "#ff6d43",
+    "error-pressed": "#ff815d",
     "surface-1-hover": "#3a3a3a",
     "surface-1-pressed": "#4f4f4f",
     "surface-2-hover": "#414142",

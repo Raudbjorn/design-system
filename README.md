@@ -112,6 +112,11 @@ if (result.ok) {
 }
 ```
 
+The component-aware gates check the pairs components render: text on each
+surface and on filled buttons at rest (`contrastGates`), plus button text on
+each fill's hover mix, 15% toward `mix-target` (`hoverContrastGates`). A hover
+failure comes back as a `contrast` issue with `state: 'hover'`.
+
 `defineTheme` also takes an ordered array of layers — later layers win per
 token, giving the strict `base → world → activity → user-override` precedence
 — and `swapTheme` applies a theme through the View Transitions API when

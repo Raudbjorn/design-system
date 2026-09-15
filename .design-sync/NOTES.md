@@ -96,7 +96,9 @@
   rendering); the other 11 stayed verified-by-upload via the anchor.
   Conventions-header example palette `{accent:'#ff9d45','accent-2':'#d96c5f'}`
   verified `ok` against dist gates this run — re-verify if contrastGates
-  tighten.
+  tighten. Re-checked in source on 2026-09-14 after `hoverContrastGates`
+  landed: rest accent 8.51, accent-2 5.24, error 5.22 and hover 9.57, 6.45,
+  6.30 over the dark base (`dist` not rebuilt).
 - **Build assumptions**: node ≥20 (import.meta.dirname in vite config),
   pnpm 11, `.ds-sync/` deps present. `dist/` is gitignored — `buildCmd`'s
   `pnpm run build` must run before the converter on every fresh clone.

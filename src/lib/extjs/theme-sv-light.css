@@ -56,7 +56,7 @@
   --sv-accent-rust: #874a30;
   --sv-mix-target: #000000;
   --sv-success: #086326;
-  --sv-error: #9d2b20;
+  --sv-error: #ab1c00;
   --sv-warning: #7d4800;
   --sv-info: #205d7d;
   --sv-syn-keyword: #274a86;
@@ -70,8 +70,8 @@
   --sv-accent-pressed: #11433a;
   --sv-accent-2-hover: #702a32;
   --sv-accent-2-pressed: #5e2228;
-  --sv-error-hover: #7e2118;
-  --sv-error-pressed: #691a12;
+  --sv-error-hover: #891400;
+  --sv-error-pressed: #730f00;
   --sv-surface-1-hover: #beb594;
   --sv-surface-1-pressed: #a0997c;
   --sv-surface-2-hover: #b9b18f;

@@ -361,62 +361,62 @@ width=60 height=16
 59,5:│|Rgb(212, 212, 212)|Rgb(30, 30, 30)|Reset|NONE
 0,6:│|Rgb(212, 212, 212)|Rgb(30, 30, 30)|Reset|NONE
 1,6: |Rgb(212, 212, 212)|Rgb(30, 30, 30)|Reset|NONE
-2,6:S|Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-3,6:e|Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-4,6:r|Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-5,6:v|Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-6,6:i|Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-7,6:c|Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-8,6:e|Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-9,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-10,6:i|Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-11,6:s|Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-12,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-13,6:r|Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-14,6:e|Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-15,6:q|Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-16,6:u|Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-17,6:i|Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-18,6:r|Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-19,6:e|Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-20,6:d|Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-21,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-22,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-23,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-24,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-25,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-26,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-27,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-28,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-29,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-30,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-31,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-32,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-33,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-34,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-35,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-36,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-37,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-38,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-39,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-40,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-41,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-42,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-43,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-44,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-45,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-46,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-47,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-48,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-49,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-50,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-51,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-52,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-53,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-54,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-55,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-56,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
-57,6: |Rgb(255, 91, 72)|Rgb(30, 30, 30)|Reset|NONE
+2,6:S|Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+3,6:e|Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+4,6:r|Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+5,6:v|Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+6,6:i|Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+7,6:c|Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+8,6:e|Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+9,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+10,6:i|Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+11,6:s|Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+12,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+13,6:r|Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+14,6:e|Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+15,6:q|Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+16,6:u|Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+17,6:i|Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+18,6:r|Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+19,6:e|Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+20,6:d|Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+21,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+22,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+23,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+24,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+25,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+26,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+27,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+28,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+29,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+30,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+31,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+32,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+33,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+34,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+35,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+36,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+37,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+38,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+39,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+40,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+41,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+42,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+43,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+44,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+45,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+46,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+47,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+48,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+49,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+50,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+51,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+52,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+53,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+54,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+55,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+56,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
+57,6: |Rgb(255, 74, 1)|Rgb(30, 30, 30)|Reset|NONE
 58,6: |Rgb(212, 212, 212)|Rgb(30, 30, 30)|Reset|NONE
 59,6:│|Rgb(212, 212, 212)|Rgb(30, 30, 30)|Reset|NONE
 0,7:│|Rgb(212, 212, 212)|Rgb(30, 30, 30)|Reset|NONE

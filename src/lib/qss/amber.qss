@@ -71,16 +71,16 @@ QPushButton[class="primary"]:disabled {
 }
 
 QPushButton[class="danger"] {
-  background: #e4635a;
+  background: #e9583e;
   color: #0f0e0d;
   border: none;
   padding: 9px 17px;
 }
 QPushButton[class="danger"]:hover {
-  background: #eb7c72;
+  background: #f0755d;
 }
 QPushButton[class="danger"]:pressed {
-  background: #ef8c83;
+  background: #f48670;
 }
 QPushButton[class="danger"]:focus {
   border: 2px solid #f1e7c4;
@@ -128,7 +128,7 @@ QLineEdit:disabled, QTextEdit:disabled, QPlainTextEdit:disabled, QSpinBox:disabl
   color: #948a76;
 }
 QLineEdit[hasError="true"] {
-  border: 2px solid #e4635a;
+  border: 2px solid #e9583e;
   padding: 7px 11px;
 }
 
@@ -401,7 +401,7 @@ QHeaderView::section {
 /* ── Status text helpers (setProperty("class", ...) + re-polish) ─────── */
 
 QLabel[class="success"] { color: #86b86b; }
-QLabel[class="error"] { color: #e4635a; }
+QLabel[class="error"] { color: #e9583e; }
 QLabel[class="warning"] { color: #e08a2b; }
 QLabel[class="info"] { color: #6fa8c7; }
 QLabel[class="muted"] { color: #a89c86; }

@@ -15,7 +15,7 @@ colors:
   accent-2: "#e06c75"
   accent-rust: "#ce9178"
   success: "#74a55e"
-  error: "#ff5b48"
+  error: "#ff4a01"
   warning: "#ffa500"
   info: "#6fa8c7"
   syn-keyword: "#569cd6"
@@ -116,7 +116,7 @@ components:
     backgroundColor: "{colors.surface-2}"
   button-danger:
     backgroundColor: "{colors.error}"
-    textColor: "#ffffff"
+    textColor: "{colors.bg}"
     rounded: "{rounded.md}"
     padding: "0.5rem 1rem"
   input:
@@ -240,7 +240,7 @@ A restrained near-black ramp with one lit accent, one reserved secondary, and a 
 - **Faint Ink** (#858585): placeholders, hints, timeline timestamps. Clears AA on Editor Ink and Panel Gray only; on Raised Gray or deeper, use Muted Ink.
 
 ### Status and Syntax
-- **Status:** Pass Green (#74a55e), Fault Red (#ff5b48), Caution Orange (#ffa500), Note Blue (#6fa8c7). Alerts tint their background 12% toward the tone, border at 40% tone, and carry a 3px solid tone bar on the left. Badges recolor text and border only, never the fill.
+- **Status:** Pass Green (#74a55e), Fault Red (#ff4a01), Caution Orange (#ffa500), Note Blue (#6fa8c7). Alerts tint their background 12% toward the tone, border at 40% tone, and carry a 3px solid tone bar on the left. Badges recolor text and border only, never the fill.
 - **Syntax:** keyword #569cd6, string #ce9178, variable #9cdcfe, function #dcdcaa, comment #74a55e, number #b5cea8. The build-time highlighter's `tok-*` classes map onto these; CodeBlock ships no client highlighter.
 
 ### Built-in Theme Variants
@@ -252,7 +252,7 @@ A restrained near-black ramp with one lit accent, one reserved secondary, and a 
 
 **The Coral Reservation Rule.** Coral carries at most one emphasis per view, a second data series, or the unavailable state on a disabled choice. The unavailable meaning is locked.
 
-**The Contrast Has Receipts Rule.** A color changes only together with its contrast reason. Pass Green is #74a55e because VS Code's #6a9955 reached only 4.13:1 on the code background; the palette tests reject any pairing below WCAG 2 AA.
+**The Contrast Has Receipts Rule.** A color changes only together with its contrast reason. Pass Green is #74a55e because VS Code's #6a9955 reached only 4.13:1 on the code background, and Fault Red moved from #ff5b48 to #ff4a01 to stand apart from coral while staying AA as text and under Editor Ink on the danger fill. Palette tests reject any built-in pairing below WCAG 2 AA, including button text on every filled variant at rest and on hover.
 
 ## Typography
 
@@ -319,7 +319,7 @@ Every component is a precise instrument: tight, aligned, token-driven, with tact
 - **Shape:** gently rounded (6px), 1px border, line-height 1, medium weight (550).
 - **Primary:** Syntax Teal fill with Editor Ink text; padding 0.5rem 1rem at 1rem (sm 0.875rem, lg 1.2rem).
 - **Hover / Focus:** fill mixes 15% toward `--sv-mix-target` over 120ms (lightens in dark themes, darkens on paper); `:focus-visible` shows the 2px teal outline at 2px offset.
-- **Secondary / Ghost / Danger:** secondary uses Diff Coral fill; ghost is transparent with a hairline border and Body Ink text, filling Raised Gray on hover; danger uses Fault Red with white text. Disabled buttons drop to 50% opacity.
+- **Secondary / Ghost / Danger:** secondary uses Diff Coral fill; ghost is transparent with a hairline border and Body Ink text, filling Raised Gray on hover; danger uses Fault Red with Editor Ink text. Disabled buttons drop to 50% opacity.
 
 ### Chips
 - **Badge:** Mono Small on Raised Gray with a hairline border and 4px radius. Tones (success, error, warning, accent) recolor text and border only.
@@ -397,7 +397,7 @@ The system's signature. An Inset Gray body with a hairline border and 6px radius
 - **Don't** ship stock framework defaults: default blue buttons, pills on everything, or heavy drop shadows.
 - **Don't** paint pure #000000 grounds or #ffffff paper; the grounds are Editor Ink (#191919), Manual Paper (#f1e7c4), and #0f0e0d under amber.
 - **Don't** spend coral on anything but one emphasis per view, a second data series, or the unavailable state.
-- **Don't** hardcode hex values or hand-pick hover colors in component CSS. The known literals today are white danger-button text and the overlay scrim and shadow alphas.
+- **Don't** hardcode hex values or hand-pick hover colors in component CSS. The known literals today are the overlay scrim and shadow alphas.
 - **Don't** use the 700 weight keyword for bold; bold is 650.
 - **Don't** let Vermis `--layform-*` or Carter `--carter-*` tokens reach core components, and don't let either stylesheet restyle core.
 - **Don't** change breakpoints or z-index from a theme or world package.

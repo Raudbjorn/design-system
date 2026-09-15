@@ -41,7 +41,7 @@
   --sv-success: #74a55e;
   --sv-warning: #ffa500;
   --sv-info: #6fa8c7;
-  --sv-error: #ff5b48;
+  --sv-error: #ff4a01;
 }`;
   const paletteHtml = `<span class="tok-func">:root</span> {
   <span class="tok-var">--sv-bg</span>: <span class="tok-string">#191919</span>;
@@ -53,7 +53,7 @@
   <span class="tok-var">--sv-success</span>: <span class="tok-string">#74a55e</span>;
   <span class="tok-var">--sv-warning</span>: <span class="tok-string">#ffa500</span>;
   <span class="tok-var">--sv-info</span>: <span class="tok-string">#6fa8c7</span>;
-  <span class="tok-var">--sv-error</span>: <span class="tok-string">#ff5b48</span>;
+  <span class="tok-var">--sv-error</span>: <span class="tok-string">#ff4a01</span>;
 }`;
 </script>
 

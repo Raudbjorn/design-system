@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { checkThemeAA } from '../internal/invariants';
 import { contrastRatio } from '../internal/contrast';
+import { mixOklab } from '../internal/color';
+import { hoverContrastGates } from '../theme/theme';
 import { amber, dark, light, palettes } from './palette';
 
 // The shared runtime contract lives in internal/invariants.ts. Built-in themes
@@ -56,6 +58,28 @@ describe('palette accessibility', () => {
 
     expect(failures).toEqual([]);
   });
+
+  // Filled Button variants (Button.svelte, Button.astro, and the QSS emitter)
+  // set --sv-bg text on the fill; hoverContrastGates names those fills and the
+  // hover mix. Built-in palettes hold both states at 4.5:1, including amber,
+  // which defineTheme cannot take as a base.
+  for (const [name, palette] of Object.entries(palettes)) {
+    it(`${name} button text clears 4.5:1 on every filled variant at rest and on hover`, () => {
+      const failures = hoverContrastGates
+        .flatMap(({ fg, bg, mixTarget, mix }) => {
+          const rest = palette[bg]!;
+          const hover = mixOklab(rest, palette[mixTarget]!, mix);
+          return [
+            { fg, bg, state: 'rest', ratio: contrastRatio(palette[fg]!, rest) },
+            { fg, bg, state: 'hover', ratio: contrastRatio(palette[fg]!, hover) }
+          ];
+        })
+        .filter(({ ratio }) => ratio < 4.5)
+        .map(({ fg, bg, state, ratio }) => `${fg} on ${bg} (${state}): ${ratio.toFixed(2)} < 4.5`);
+
+      expect(failures).toEqual([]);
+    });
+  }
 
   it('every palette defines the same token keys as dark', () => {
     const darkKeys = Object.keys(dark).sort();

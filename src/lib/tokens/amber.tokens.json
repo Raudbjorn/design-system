@@ -19,7 +19,10 @@
       "$description": "hover lightens in dark"
     },
     "success": { "$value": "#86b86b" },
-    "error": { "$value": "#e4635a" },
+    "error": {
+      "$value": "#e9583e",
+      "$description": "Separated from accent-2 coral (ΔEOK 0.063, was 0.033 at #e4635a); AA (>=4.5:1) as text on bg and as bg text on the danger fill at rest and hover"
+    },
     "warning": { "$value": "#e08a2b" },
     "info": { "$value": "{primitive.color.steel-300}" },
     "syn-keyword": { "$value": "#6ea7dd" },
