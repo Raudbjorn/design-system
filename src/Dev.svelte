@@ -14,20 +14,103 @@
     StatCard,
     Text
   } from './lib/index';
+  import { setThemeMode, THEME_STORAGE, type ThemeMode } from './lib/theme/index';
+  import { DEV_AMBER_KEY } from './dev-theme';
 
   const colorChips = ['accent', 'accent-2', 'success', 'warning', 'info', 'error'];
   const neutralChips = ['bg', 'surface-1', 'surface-2', 'surface-3', 'border'];
 
-  let theme = $state<'dark' | 'light'>('dark');
-  // Chips display what the active theme actually computes — under light they
-  // diverge from the dark :root excerpt above, and that divergence is the point.
+  // The picker offers the library's persisted modes plus amber. Amber is an
+  // explicit data-theme, not a ThemeMode, so the page saves that choice itself
+  // (dev-theme.ts) while system, dark, and light go through setThemeMode.
+  type ThemeChoice = ThemeMode | 'amber';
+  const themeChoices: ReadonlyArray<{ value: ThemeChoice; label: string }> = [
+    { value: 'system', label: 'System' },
+    { value: 'dark', label: 'Dark' },
+    { value: 'light', label: 'Light' },
+    { value: 'amber', label: 'Amber' }
+  ];
+  const root = document.documentElement;
+
+  // The document is the source of truth: no data-theme means system.
+  const readChoice = (): ThemeChoice => {
+    const attr = root.getAttribute('data-theme');
+    return attr === 'dark' || attr === 'light' || attr === 'amber' ? attr : 'system';
+  };
+
+  let choice = $state<ThemeChoice>(readChoice());
+  let prefersLight = $state(false);
+  const resolved = $derived(choice === 'system' ? (prefersLight ? 'light' : 'dark') : choice);
+
+  function saveAmber(on: boolean) {
+    try {
+      if (on) localStorage.setItem(DEV_AMBER_KEY, '1');
+      else localStorage.removeItem(DEV_AMBER_KEY);
+    } catch {
+      // Blocked storage (private mode, sandboxed frames) only costs persistence.
+    }
+  }
+
+  function choose(next: ThemeChoice) {
+    if (next === 'amber') {
+      root.setAttribute('data-theme', 'amber');
+      saveAmber(true);
+    } else {
+      saveAmber(false);
+      setThemeMode(next);
+    }
+    choice = readChoice();
+  }
+
+  // Another tab saved a theme: show it here too, without writing storage back.
+  function applyStoredChoice() {
+    let amber = false;
+    let mode: string | null = null;
+    try {
+      amber = localStorage.getItem(DEV_AMBER_KEY) === '1';
+      mode = localStorage.getItem(THEME_STORAGE.mode);
+    } catch {
+      return;
+    }
+    if (amber) root.setAttribute('data-theme', 'amber');
+    else if (mode === 'dark' || mode === 'light') root.setAttribute('data-theme', mode);
+    else root.removeAttribute('data-theme');
+  }
+
+  // Chips show what the active theme computes, so in light and amber they differ
+  // from the dark excerpt in the code block. They and the picker follow
+  // data-theme however it changes (this picker, devtools, another tab) and follow
+  // the OS preference while no theme is set.
   let hex = $state<Record<string, string>>({});
   $effect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    const cs = getComputedStyle(document.documentElement);
-    hex = Object.fromEntries(
-      [...colorChips, ...neutralChips].map((c) => [c, cs.getPropertyValue(`--sv-${c}`).trim()])
-    );
+    const refresh = () => {
+      choice = readChoice();
+      const cs = getComputedStyle(root);
+      hex = Object.fromEntries(
+        [...colorChips, ...neutralChips].map((c) => [c, cs.getPropertyValue(`--sv-${c}`).trim()])
+      );
+    };
+    const scheme =
+      typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: light)') : null;
+    const onScheme = () => {
+      prefersLight = scheme?.matches ?? false;
+      refresh();
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === null || event.key === THEME_STORAGE.mode || event.key === DEV_AMBER_KEY) {
+        applyStoredChoice();
+      }
+    };
+    onScheme();
+    const observer = new MutationObserver(refresh);
+    observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    scheme?.addEventListener('change', onScheme);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      observer.disconnect();
+      scheme?.removeEventListener('change', onScheme);
+      window.removeEventListener('storage', onStorage);
+    };
   });
 
   // The dark palette from tokens/palette.ts, shown through the system's own
@@ -71,14 +154,10 @@
 
 <NavBar>
   {#snippet brand()}svnbjrn{/snippet}
-  <button
-    class="theme"
-    onclick={() => (theme = theme === 'dark' ? 'light' : 'dark')}
-    aria-pressed={theme === 'dark'}
-  >
-    <span>Dark theme</span>
-    <span class="theme-state" aria-hidden="true">{theme === 'dark' ? 'On' : 'Off'}</span>
-  </button>
+  <Link href="#tokens">Tokens</Link>
+  <Link href="#type">Type</Link>
+  <Link href="#components">Components</Link>
+  <Link href="https://github.com/Raudbjorn/design-system" external>Source</Link>
 </NavBar>
 
 <main>
@@ -89,10 +168,39 @@
       Iosevka as a feature — every value a <code>--sv-*</code> token.
     </p>
     <p class="meta">v0.0.0 · 13 components · Svelte 5 · MIT</p>
+    <fieldset class="theme-picker">
+      <legend>Theme</legend>
+      <Stack gap={2}>
+        <div class="segments">
+          {#each themeChoices as option (option.value)}
+            <label class="segment">
+              <input
+                type="radio"
+                name="theme"
+                value={option.value}
+                checked={choice === option.value}
+                onchange={() => choose(option.value)}
+              />
+              <span>{option.label}</span>
+            </label>
+          {/each}
+        </div>
+        <Text size="sm" tone="muted">
+          {#if choice === 'system'}
+            Following your OS preference, currently {resolved}.
+          {:else if choice === 'amber'}
+            Amber is set with <code>data-theme="amber"</code>. It is not a persisted library mode,
+            so this page saves the choice itself.
+          {:else}
+            Saved by <code>setThemeMode</code> and restored before first paint.
+          {/if}
+        </Text>
+      </Stack>
+    </fieldset>
   </header>
 
   <Stack gap={12}>
-    <section class="spec-section">
+    <section class="spec-section" id="tokens">
       <h2 class="section-title">--sv-* · tokens are the contract</h2>
       <Stack gap={4}>
         <CodeBlock code={paletteCss} html={paletteHtml} filename="colors.css" showLineNumbers />
@@ -117,7 +225,7 @@
       </Stack>
     </section>
 
-    <section class="spec-section">
+    <section class="spec-section" id="components">
       <h2 class="section-title">[data-sv="heading"]</h2>
       <Stack gap={2}>
         <Heading level={3}>Semantic structure, visual hierarchy</Heading>
@@ -313,7 +421,8 @@
     max-width: 55ch;
     text-wrap: pretty;
   }
-  .deck code {
+  .deck code,
+  .theme-picker code {
     font-family: var(--sv-font-mono);
     font-size: 0.9em;
     color: var(--sv-text-strong);
@@ -323,6 +432,8 @@
   .spec-section {
     border-top: 1px solid var(--sv-border);
     padding-top: var(--sv-space-6);
+    /* Anchored sections land below the sticky NavBar, not under it. */
+    scroll-margin-top: calc(var(--sv-space-12) + var(--sv-space-4));
   }
   /* Mono chrome has two roles: section titles (the component selectors) and
      labels (token names, values, metadata). Neither drops below --sv-fs-sm, and
@@ -338,6 +449,7 @@
     text-wrap: balance;
   }
   .meta,
+  .theme-picker legend,
   .chip-label,
   .chip-hex,
   .ramp-label,
@@ -396,23 +508,62 @@
     gap: var(--sv-space-3);
   }
 
-  .theme {
+  /* Theme picker: native radios, so arrow keys move the choice and the group
+     announces its legend. The invisible input covers its whole segment. */
+  .theme-picker {
+    margin: var(--sv-space-6) 0 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+  .theme-picker legend {
+    padding: 0;
+    margin-block-end: var(--sv-space-2);
+  }
+  .segments {
     display: inline-flex;
-    align-items: center;
-    gap: 0.5em;
-    font-family: var(--sv-font-mono);
-    font-size: var(--sv-fs-sm);
-    color: var(--sv-text-muted);
-    background: transparent;
+    flex-wrap: wrap;
+    align-self: flex-start;
     border: 1px solid var(--sv-border);
-    border-radius: var(--sv-radius-sm);
-    padding: 0.35em 0.75em;
+    border-radius: var(--sv-radius-md);
+    background: var(--sv-surface-1);
+  }
+  .segment {
+    position: relative;
+    display: flex;
+  }
+  .segment + .segment { border-inline-start: 1px solid var(--sv-border); }
+  .segment input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
     cursor: pointer;
   }
-  .theme-state { color: var(--sv-text-muted); }
-  .theme[aria-pressed='true'] .theme-state { color: var(--sv-accent); }
-  .theme:hover { color: var(--sv-accent); border-color: var(--sv-accent); }
-  .theme:focus-visible { outline: 2px solid var(--sv-accent); outline-offset: 2px; }
+  .segment span {
+    display: flex;
+    align-items: center;
+    min-block-size: 2.25rem;
+    padding-inline: var(--sv-space-3);
+    font-family: var(--sv-font-sans);
+    font-size: var(--sv-fs-sm);
+    font-weight: var(--sv-font-weight-medium);
+    color: var(--sv-text-muted);
+  }
+  .segment:first-child span { border-start-start-radius: var(--sv-radius-md); border-end-start-radius: var(--sv-radius-md); }
+  .segment:last-child span { border-start-end-radius: var(--sv-radius-md); border-end-end-radius: var(--sv-radius-md); }
+  .segment:hover span { color: var(--sv-accent); }
+  .segment input:checked + span {
+    color: var(--sv-text-strong);
+    background: var(--sv-surface-3);
+    box-shadow: inset 0 -2px 0 var(--sv-accent);
+  }
+  .segment input:focus-visible + span {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid var(--sv-accent);
+    outline-offset: 2px;
+  }
 
   .page-footer {
     margin-top: var(--sv-space-12);
@@ -431,9 +582,9 @@
     .ramp-row { grid-template-columns: 1fr; gap: var(--sv-space-1); }
   }
 
-  /* Touch: the theme toggle in the collapsed panel gets a 44px target. */
+  /* Touch: 44px theme segments. */
   @media (pointer: coarse) {
-    .theme { min-block-size: 2.75rem; }
+    .segment span { min-block-size: 2.75rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
