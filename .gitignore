@@ -23,3 +23,6 @@ __pycache__/
 
 # Playwright MCP browser-tool output (console logs, page snapshots) — transient, not used by tests.
 .playwright-mcp/
+
+# Impeccable finish-review captures, regenerated for each review.
+.impeccable/review/

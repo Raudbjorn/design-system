@@ -1,0 +1,18 @@
+{
+  "$schema": "https://svnbjrn.dev/schemas/world-theme.v1.json",
+  "name": "hostile-sample",
+  "version": "0.0.1",
+  "extends": "dark",
+  "meta": {
+    "title": "Hostile sample",
+    "mood": "synthetic",
+    "source": "Authored for the preview page to exercise the gate; not a real package"
+  },
+  "tokens": {
+    "accent": { "$value": "#2b3a36" },
+    "text": { "$value": "#3a3a3a" },
+    "warning": { "$value": "url(https://example.invalid/x.png)" },
+    "accent-2": { "$value": "#e8857c" },
+    "brand-glow": { "$value": "#ff00ff" }
+  }
+}

@@ -1,24 +1,20 @@
 <script lang="ts">
-  import {
-    Avatar,
-    Badge,
-    Button,
-    Card,
-    CodeBlock,
-    Heading,
-    Icon,
-    Kbd,
-    Link,
-    NavBar,
-    Stack,
-    StatCard,
-    Text
-  } from './lib/index';
+  import * as lib from './lib/index';
+  import { CodeBlock, Link, NavBar, Stack, Text, contrastRatio, dark } from './lib/index';
   import { setThemeMode, THEME_STORAGE, type ThemeMode } from './lib/theme/index';
+  import pkg from '../package.json';
   import { DEV_AMBER_KEY } from './dev-theme';
+  import Inventory from './dev/Inventory.svelte';
+  import Targets from './dev/Targets.svelte';
+  import ThemeLab from './dev/ThemeLab.svelte';
+
+  // Counted from the public barrel: component exports are PascalCase functions.
+  const componentCount = Object.entries(lib).filter(
+    ([name, value]) => /^[A-Z][a-z]/.test(name) && typeof value === 'function'
+  ).length;
 
   const colorChips = ['accent', 'accent-2', 'success', 'warning', 'info', 'error'];
-  const neutralChips = ['bg', 'surface-1', 'surface-2', 'surface-3', 'border'];
+  const surfaceChips = ['bg', 'surface-1', 'surface-2', 'surface-3'];
 
   // The picker offers the library's persisted modes plus amber. Amber is an
   // explicit data-theme, not a ThemeMode, so the page saves that choice itself
@@ -77,17 +73,19 @@
     else root.removeAttribute('data-theme');
   }
 
-  // Chips show what the active theme computes, so in light and amber they differ
-  // from the dark excerpt in the code block. They and the picker follow
-  // data-theme however it changes (this picker, devtools, another tab) and follow
-  // the OS preference while no theme is set.
+  // Chips show what the active theme computes, with contrast measured from those
+  // same values. They and the picker follow data-theme however it changes (this
+  // picker, devtools, another tab) and follow the OS preference while no theme is set.
   let hex = $state<Record<string, string>>({});
   $effect(() => {
     const refresh = () => {
       choice = readChoice();
       const cs = getComputedStyle(root);
       hex = Object.fromEntries(
-        [...colorChips, ...neutralChips].map((c) => [c, cs.getPropertyValue(`--sv-${c}`).trim()])
+        [...colorChips, ...surfaceChips, 'border', 'text'].map((c) => [
+          c,
+          cs.getPropertyValue(`--sv-${c}`).trim()
+        ])
       );
     };
     const scheme =
@@ -113,33 +111,42 @@
     };
   });
 
-  // The dark palette from tokens/palette.ts, shown through the system's own
-  // signature component. `code` is the copy source; `html` is the same text
-  // pre-tokenized the way a build-time highlighter would emit it.
-  const paletteCss = `:root {
-  --sv-bg: #191919;
-  --sv-surface-1: #1e1e1e;
-  --sv-border: #3c3c3c;
-  --sv-text: #d4d4d4;
-  --sv-accent: #4ec9b0;   /* teal — everything interactive */
-  --sv-accent-2: #e06c75; /* coral — one emphasis per view */
-  --sv-success: #74a55e;
-  --sv-warning: #ffa500;
-  --sv-info: #6fa8c7;
-  --sv-error: #ff4a01;
-}`;
-  const paletteHtml = `<span class="tok-func">:root</span> {
-  <span class="tok-var">--sv-bg</span>: <span class="tok-string">#191919</span>;
-  <span class="tok-var">--sv-surface-1</span>: <span class="tok-string">#1e1e1e</span>;
-  <span class="tok-var">--sv-border</span>: <span class="tok-string">#3c3c3c</span>;
-  <span class="tok-var">--sv-text</span>: <span class="tok-string">#d4d4d4</span>;
-  <span class="tok-var">--sv-accent</span>: <span class="tok-string">#4ec9b0</span>;   <span class="tok-comment">/* teal — everything interactive */</span>
-  <span class="tok-var">--sv-accent-2</span>: <span class="tok-string">#e06c75</span>; <span class="tok-comment">/* coral — one emphasis per view */</span>
-  <span class="tok-var">--sv-success</span>: <span class="tok-string">#74a55e</span>;
-  <span class="tok-var">--sv-warning</span>: <span class="tok-string">#ffa500</span>;
-  <span class="tok-var">--sv-info</span>: <span class="tok-string">#6fa8c7</span>;
-  <span class="tok-var">--sv-error</span>: <span class="tok-string">#ff4a01</span>;
-}`;
+  const HEX = /^#[0-9a-f]{6}$/i;
+  const receipt = (fg: string | undefined, bg: string | undefined) =>
+    fg && bg && HEX.test(fg) && HEX.test(bg) ? `${contrastRatio(fg, bg).toFixed(2)}:1` : 'n/a';
+
+  // The dark :root excerpt, built from tokens/palette.ts so it cannot drift from
+  // the generated values. `html` is the same text pre-tokenized the way a
+  // build-time highlighter would emit it.
+  const excerptTokens = ['bg', 'surface-1', 'border', 'text', 'accent', 'accent-2', 'success', 'warning', 'info', 'error'] as const;
+  const notes: Partial<Record<(typeof excerptTokens)[number], string>> = {
+    accent: 'teal — everything interactive',
+    'accent-2': 'coral — one emphasis per view'
+  };
+  const declaration = (token: (typeof excerptTokens)[number]) => `--sv-${token}: ${dark[token] ?? ''};`;
+  const commentColumn = Math.max(
+    ...excerptTokens.filter((t) => notes[t]).map((t) => declaration(t).length)
+  ) + 1;
+  const paletteCss = [
+    ':root {',
+    ...excerptTokens.map((t) => {
+      const note = notes[t];
+      return `  ${note ? `${declaration(t).padEnd(commentColumn)}/* ${note} */` : declaration(t)}`;
+    }),
+    '}'
+  ].join('\n');
+  const paletteHtml = [
+    '<span class="tok-func">:root</span> {',
+    ...excerptTokens.map((t) => {
+      const note = notes[t];
+      const base = `<span class="tok-var">--sv-${t}</span>: <span class="tok-string">${dark[t] ?? ''}</span>;`;
+      const comment = note
+        ? `${' '.repeat(commentColumn - declaration(t).length)}<span class="tok-comment">/* ${note} */</span>`
+        : '';
+      return `  ${base}${comment}`;
+    }),
+    '}'
+  ].join('\n');
 
   const headingRamp = [
     { token: '--sv-fs-3xl / h1', level: 1, sample: 'Sveinbjörn' },
@@ -148,26 +155,44 @@
     { token: '--sv-fs-lg / h4', level: 4, sample: 'Ísafjörður' }
   ] as const;
 
-  // Nerd-Font PUA glyphs the Iosevka subset keeps (U+F000–F2FF).
-  const glyphs = { terminal: '', code: '', github: '' };
+  const repo = 'https://github.com/Raudbjorn/design-system';
+  const installCode = 'pnpm add github:Raudbjorn/design-system';
+  const installHtml = '<span class="tok-func">pnpm</span> add <span class="tok-string">github:Raudbjorn/design-system</span>';
+  const usageCode = `// main.ts
+import '@svnbjrn/design/styles.css';
+import { Button, CodeBlock, Stack } from '@svnbjrn/design';`;
+  const usageHtml = `<span class="tok-comment">// main.ts</span>
+<span class="tok-keyword">import</span> <span class="tok-string">'@svnbjrn/design/styles.css'</span>;
+<span class="tok-keyword">import</span> { <span class="tok-var">Button</span>, <span class="tok-var">CodeBlock</span>, <span class="tok-var">Stack</span> } <span class="tok-keyword">from</span> <span class="tok-string">'@svnbjrn/design'</span>;`;
+  const nextSteps = [
+    { href: `${repo}#readme`, label: 'README', note: 'components, entry points, and theming' },
+    { href: `${repo}/blob/main/docs/theme-packages.md`, label: 'docs/theme-packages.md', note: 'the world-theme format and its contrast gate' },
+    { href: `${repo}/blob/main/docs/astro-integration.md`, label: 'docs/astro-integration.md', note: 'the Astro integration and component ports' },
+    { href: `${repo}/blob/main/docs/qt-integration.md`, label: 'docs/qt-integration.md', note: 'Qt 6 stylesheets and palettes' },
+    { href: `${repo}/blob/main/docs/extjs-integration.md`, label: 'docs/extjs-integration.md', note: 'ExtJS and Proxmox themes' },
+    { href: `${repo}/blob/main/docs/tui-gallery.md`, label: 'docs/tui-gallery.md', note: 'the Ratatui terminal counterparts' }
+  ];
 </script>
 
 <NavBar>
   {#snippet brand()}svnbjrn{/snippet}
   <Link href="#tokens">Tokens</Link>
   <Link href="#type">Type</Link>
+  <Link href="#themes">Themes</Link>
   <Link href="#components">Components</Link>
-  <Link href="https://github.com/Raudbjorn/design-system" external>Source</Link>
+  <Link href="#targets">Targets</Link>
+  <Link href="#install">Install</Link>
+  <Link href={repo} external>Source</Link>
 </NavBar>
 
 <main>
   <header class="hero">
     <h1><span class="at">@</span>svnbjrn/design<span class="caret" aria-hidden="true"></span></h1>
     <p class="deck">
-      A personal, dark-first developer design system: two accents, a near-black ramp, and
-      Iosevka as a feature — every value a <code>--sv-*</code> token.
+      A dark-first Svelte 5 design system for developer tools: one lit teal accent on a
+      near-black ramp, Iosevka for everything counted, and every value a <code>--sv-*</code> token.
     </p>
-    <p class="meta">v0.0.0 · 13 components · Svelte 5 · MIT</p>
+    <p class="meta">v{pkg.version} · {componentCount} components · Svelte 5 · {pkg.license}</p>
     <fieldset class="theme-picker">
       <legend>Theme</legend>
       <Stack gap={2}>
@@ -201,43 +226,45 @@
 
   <Stack gap={12}>
     <section class="spec-section" id="tokens">
-      <h2 class="section-title">--sv-* · tokens are the contract</h2>
+      <h2 class="section-title">Tokens are the contract <code class="sel">--sv-*</code></h2>
       <Stack gap={4}>
         <CodeBlock code={paletteCss} html={paletteHtml} filename="colors.css" showLineNumbers />
-        <div class="chip-row">
+        <div class="chip-row" aria-label="Semantic colors with contrast on bg">
           {#each colorChips as chip (chip)}
             <div class="chip">
               <div class="swatch" style:background={`var(--sv-${chip})`}></div>
               <span class="chip-label">{chip}</span>
               <span class="chip-hex">{hex[chip]}</span>
+              <span class="chip-ratio">{receipt(hex[chip], hex.bg)}</span>
             </div>
           {/each}
         </div>
-        <div class="chip-row">
-          {#each neutralChips as chip (chip)}
+        <div class="chip-row" aria-label="Surfaces with body text contrast">
+          {#each surfaceChips as chip (chip)}
             <div class="chip">
               <div class="swatch" style:background={`var(--sv-${chip})`}></div>
               <span class="chip-label">{chip}</span>
               <span class="chip-hex">{hex[chip]}</span>
+              <span class="chip-ratio">text {receipt(hex.text, hex[chip])}</span>
             </div>
           {/each}
+          <div class="chip">
+            <div class="swatch" style:background="var(--sv-border)"></div>
+            <span class="chip-label">border</span>
+            <span class="chip-hex">{hex.border}</span>
+            <span class="chip-ratio">hairline</span>
+          </div>
         </div>
-      </Stack>
-    </section>
-
-    <section class="spec-section" id="components">
-      <h2 class="section-title">[data-sv="heading"]</h2>
-      <Stack gap={2}>
-        <Heading level={3}>Semantic structure, visual hierarchy</Heading>
         <Text size="sm" tone="muted">
-          The Heading component renders a real heading element; the type-ramp samples below stay
-          presentational so they do not rewrite the document outline.
+          Ratios are measured live from the theme in use: each color against bg, and body text
+          against each surface. Palette tests keep the semantic colors at 4.5:1 or more on bg in
+          every built-in theme.
         </Text>
       </Stack>
     </section>
 
     <section class="spec-section" id="type">
-      <h2 class="section-title">--sv-fs-* · type ramp</h2>
+      <h2 class="section-title">Type ramp <code class="sel">--sv-fs-*</code></h2>
       <Stack gap={4}>
         {#each headingRamp as row (row.level)}
           <div class="ramp-row">
@@ -264,93 +291,49 @@
       </Stack>
     </section>
 
-    <section class="spec-section">
-      <h2 class="section-title">[data-sv="button"]</h2>
-      <Stack gap={3}>
-        <Stack direction="row" gap={2} wrap>
-          <Button>Save changes</Button>
-          <Button variant="secondary">Preview</Button>
-          <Button variant="ghost">Cancel</Button>
-          <Button variant="danger">Delete token</Button>
-        </Stack>
-        <Stack direction="row" gap={2} align="center" wrap>
-          <Button size="sm" variant="secondary">Small</Button>
-          <Button size="lg" variant="secondary">Large</Button>
-          <Button disabled>Disabled</Button>
-          <Button loading>Deploying…</Button>
-        </Stack>
-      </Stack>
+    <section class="spec-section" id="themes">
+      <h2 class="section-title">World themes: untrusted, gated, scoped</h2>
+      <ThemeLab />
     </section>
 
-    <section class="spec-section">
-      <h2 class="section-title">[data-sv="badge"] · [data-sv="statcard"]</h2>
+    <section class="spec-section" id="components">
+      <h2 class="section-title">{componentCount} components <code class="sel">[data-sv]</code></h2>
+      <Inventory {componentCount} />
+    </section>
+
+    <section class="spec-section" id="targets">
+      <h2 class="section-title">One source, five targets</h2>
+      <Targets />
+    </section>
+
+    <section class="spec-section" id="install">
+      <h2 class="section-title">Install from source</h2>
       <Stack gap={4}>
-        <Stack direction="row" gap={2} wrap>
-          <Badge>queued</Badge>
-          <Badge tone="success">passing</Badge>
-          <Badge tone="error">failing</Badge>
-          <Badge tone="warning">pending</Badge>
-          <Badge tone="accent">deployed</Badge>
-        </Stack>
-        <Stack direction="row" gap={4} wrap>
-          <StatCard value="128" label="Deploys" />
-          <StatCard value="9" label="Open PRs" tone="accent-2" />
-          <StatCard value="99.98%" label="Uptime" tone="default" />
-        </Stack>
-      </Stack>
-    </section>
-
-    <section class="spec-section">
-      <h2 class="section-title">
-        [data-sv="link"] · [data-sv="kbd"] · [data-sv="icon"] · [data-sv="avatar"]
-      </h2>
-      <div class="parts">
-        <div class="cell">
-          <Text size="sm">
-            <Link href="#type">Type ramp</Link> · <Link href="https://github.com/Raudbjorn/design-system" external>Source</Link>
-          </Text>
-        </div>
-        <div class="cell">
-          <Text size="sm"><Kbd>Ctrl</Kbd> + <Kbd>K</Kbd></Text>
-        </div>
-        <div class="cell">
-          <Stack direction="row" gap={3} align="center">
-            <Icon glyph={glyphs.terminal} label="Terminal" size="lg" />
-            <Icon glyph={glyphs.code} label="Code" size="lg" />
-            <Icon glyph={glyphs.github} label="GitHub" size="lg" />
-          </Stack>
-        </div>
-        <div class="cell">
-          <Stack direction="row" gap={2} align="center">
-            <Avatar alt="Sveinbjörn Geirsson" size="sm" />
-            <Avatar alt="Sveinbjörn Geirsson" />
-            <Avatar alt="Sveinbjörn Geirsson" size="lg" />
-          </Stack>
-        </div>
-      </div>
-    </section>
-
-    <section class="spec-section">
-      <h2 class="section-title">[data-sv="card"]</h2>
-      <Card>
-        {#snippet header()}<Text size="sm" tone="muted" mono as="span">changelog · unreleased</Text>{/snippet}
         <Text>
-          A semantic font-weight ramp, line numbers on CodeBlock, this self-documenting
-          specimen page, and a leaner npm tarball.
+          Not published to npm. Add it from GitHub; it needs Node.js 22.18 or newer, with Svelte 5
+          as a peer dependency.
         </Text>
-        {#snippet footer()}
-          <Stack direction="row" gap={2}>
-            <Badge tone="success">tests 51/51</Badge>
-            <Badge>svelte-check clean</Badge>
-          </Stack>
-        {/snippet}
-      </Card>
+        <CodeBlock code={installCode} html={installHtml} filename="terminal" />
+        <CodeBlock code={usageCode} html={usageHtml} filename="main.ts" />
+        <ul class="next-steps">
+          {#each nextSteps as step (step.href)}
+            <li>
+              <Link href={step.href} external>{step.label}</Link>
+              <span class="note">{step.note}</span>
+            </li>
+          {/each}
+        </ul>
+        <Text size="sm" tone="muted">
+          In a clone of the repository, <code class="inline-code">pnpm run storybook</code> opens the component stories
+          in dark, light, and amber.
+        </Text>
+      </Stack>
     </section>
   </Stack>
 
   <footer class="page-footer">
-    <span>MIT · Inter &amp; Iosevka under OFL-1.1</span>
-    <Link href="https://github.com/Raudbjorn/design-system" external>Raudbjorn/design-system</Link>
+    <span>{pkg.license} · Inter &amp; Iosevka under OFL-1.1</span>
+    <Link href={repo} external>Raudbjorn/design-system</Link>
   </footer>
 </main>
 
@@ -360,6 +343,16 @@
     background: var(--sv-bg);
     color: var(--sv-text);
     font-family: var(--sv-font-sans);
+  }
+  /* Browser surfaces take the palette too: selection, caret, native controls, scrollbars. */
+  :global(html) {
+    accent-color: var(--sv-accent);
+    caret-color: var(--sv-accent);
+    scrollbar-color: var(--sv-border) var(--sv-bg);
+  }
+  :global(::selection) {
+    background: color-mix(in oklab, var(--sv-accent) 35%, transparent);
+    color: var(--sv-text-strong);
   }
 
   main {
@@ -394,21 +387,13 @@
     50% { opacity: 0.2; }
   }
 
-  /* One orchestrated page-load reveal: hero, then sections stagger in. */
+  /* One page-load moment: the hero settles into place. It is visible from the first
+     frame; only a short translate moves, and sections never animate. */
   @keyframes sv-rise {
-    from { opacity: 0; transform: translateY(0.75rem); }
-    to { opacity: 1; transform: none; }
+    from { transform: translateY(0.5rem); }
+    to { transform: none; }
   }
-  .hero,
-  .spec-section {
-    animation: sv-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  .spec-section:nth-of-type(1) { animation-delay: 0.06s; }
-  .spec-section:nth-of-type(2) { animation-delay: 0.12s; }
-  .spec-section:nth-of-type(3) { animation-delay: 0.18s; }
-  .spec-section:nth-of-type(4) { animation-delay: 0.24s; }
-  .spec-section:nth-of-type(5) { animation-delay: 0.30s; }
-  .spec-section:nth-of-type(6) { animation-delay: 0.36s; }
+  .hero { animation: sv-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   .deck {
     margin: var(--sv-space-3) 0 0;
     color: var(--sv-text-muted);
@@ -422,7 +407,8 @@
     text-wrap: pretty;
   }
   .deck code,
-  .theme-picker code {
+  .theme-picker code,
+  .inline-code {
     font-family: var(--sv-font-mono);
     font-size: 0.9em;
     color: var(--sv-text-strong);
@@ -435,23 +421,33 @@
     /* Anchored sections land below the sticky NavBar, not under it. */
     scroll-margin-top: calc(var(--sv-space-12) + var(--sv-space-4));
   }
-  /* Mono chrome has two roles: section titles (the component selectors) and
-     labels (token names, values, metadata). Neither drops below --sv-fs-sm, and
-     tracking opens the narrow Iosevka letterforms on dark grounds. */
+  /* Section titles take the Title role in Inter so they outrank the inventory's
+     group titles; the selector a section documents sits beside it in Iosevka. */
   .section-title {
     margin: 0 0 var(--sv-space-4);
-    font-family: var(--sv-font-mono);
-    font-size: var(--sv-fs-base);
-    font-weight: var(--sv-font-weight-normal);
-    line-height: var(--sv-lh-normal);
-    letter-spacing: 0.03em;
-    color: var(--sv-text);
+    font-family: var(--sv-font-sans);
+    font-size: var(--sv-fs-xl);
+    font-weight: var(--sv-font-weight-bold);
+    line-height: var(--sv-lh-tight);
+    color: var(--sv-text-strong);
     text-wrap: balance;
   }
+  .section-title .sel {
+    margin-inline-start: var(--sv-space-2);
+    font-family: var(--sv-font-mono);
+    font-size: var(--sv-fs-sm);
+    font-weight: var(--sv-font-weight-normal);
+    letter-spacing: 0.03em;
+    color: var(--sv-text-muted);
+    white-space: nowrap;
+  }
+  /* Mono labels name tokens, values, and metadata. They never drop below
+     --sv-fs-sm, and tracking opens the narrow Iosevka letterforms on dark grounds. */
   .meta,
   .theme-picker legend,
   .chip-label,
   .chip-hex,
+  .chip-ratio,
   .ramp-label,
   .page-footer {
     font-family: var(--sv-font-mono);
@@ -464,7 +460,7 @@
   .chip-row {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--sv-space-3);
+    gap: var(--sv-space-4) var(--sv-space-3);
   }
   .chip {
     display: flex;
@@ -497,16 +493,21 @@
   .ramp-sample[data-level='3'] { font-size: var(--sv-fs-xl); }
   .ramp-sample[data-level='4'] { font-size: var(--sv-fs-lg); }
 
-  .parts {
+  .next-steps {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-    gap: var(--sv-space-6) var(--sv-space-4);
+    gap: var(--sv-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
-  .cell {
+  .next-steps li {
     display: flex;
-    flex-direction: column;
-    gap: var(--sv-space-3);
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--sv-space-3);
+    font-size: var(--sv-fs-sm);
   }
+  .next-steps .note { color: var(--sv-text-muted); }
 
   /* Theme picker: native radios, so arrow keys move the choice and the group
      announces its legend. The invisible input covers its whole segment. */
@@ -549,6 +550,7 @@
     font-size: var(--sv-fs-sm);
     font-weight: var(--sv-font-weight-medium);
     color: var(--sv-text-muted);
+    transition: color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
   }
   .segment:first-child span { border-start-start-radius: var(--sv-radius-md); border-end-start-radius: var(--sv-radius-md); }
   .segment:last-child span { border-start-end-radius: var(--sv-radius-md); border-end-end-radius: var(--sv-radius-md); }
@@ -589,7 +591,6 @@
 
   @media (prefers-reduced-motion: reduce) {
     .hero,
-    .spec-section { animation: none; }
     .caret { animation: none; }
   }
 </style>
