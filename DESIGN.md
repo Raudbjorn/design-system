@@ -341,7 +341,7 @@ Every component is a precise instrument: tight, aligned, token-driven, with tact
 - **Switch:** a 44 × 24px pill track on Inset Gray that turns teal when on; the 20px Bright Ink knob slides 20px over 150ms.
 
 ### Navigation
-- **NavBar:** sticky, Panel Gray with a bottom hairline, padding 0.75rem 1rem; brand in bold Bright Ink, links right-aligned with 1rem gaps. Below 768px the links collapse behind a hairline-bordered toggle into a full-width dropdown panel.
+- **NavBar:** sticky, Panel Gray with a bottom hairline, padding 0.75rem 1rem; brand in bold Bright Ink, links right-aligned with 1rem gaps. Below 768px the links collapse behind a hairline-bordered toggle into a full-width dropdown panel. The toggle is a 24px box whose hit area spreads over the bar's padding to at least 44px on both axes. The panel closes on Escape (focus returns to the toggle), a press outside the bar, a followed link, or widening past 768px.
 - **Tabs:** an underline strip over a hairline. Inactive tabs are 0.875rem Muted Ink, hover to Body Ink, and the active tab turns Bright Ink at medium weight with a 2px teal underline overlapping the strip's hairline.
 - **Breadcrumb:** skewed crumbs on Raised Gray with semibold 0.875rem labels. The current crumb and hovered links fill teal with Editor Ink labels over 250ms (`cubic-bezier(0.445, 0.05, 0.55, 0.95)`).
 - **Link:** teal with no underline; hover reveals a 1px bottom border at 50% teal.
@@ -377,7 +377,7 @@ Every component is a precise instrument: tight, aligned, token-driven, with tact
 - A hairline-bordered wrapper with 6px radius that scrolls horizontally. Headers sit on Raised Gray in the caps Label style; cells are 0.875rem Body Ink with a top hairline. Columns can switch to Iosevka and align right or center.
 
 ### CodeBlock (signature component)
-The system's signature. An Inset Gray body with a hairline border and 6px radius sets code in Iosevka at 0.875rem and 1.7 leading. An optional caption band on Raised Gray shows the file name in Mono Small Muted Ink beside a small hairline-bordered Copy button that turns teal on hover. The optional line-number gutter sits on Raised Gray in Muted Ink (never Faint Ink) behind a right hairline, with numbers right-aligned to a 2ch minimum so rows stay aligned. Highlighting arrives pre-tokenized; Copy always copies the raw code.
+The system's signature. An Inset Gray body with a hairline border and 6px radius sets code in Iosevka at 0.875rem and 1.7 leading. An optional caption band on Raised Gray shows the file name in Mono Small Muted Ink beside a small hairline-bordered Copy button, at least 24px tall, that turns teal on hover; on touch screens the caption grows to 3rem and the button's hit area to at least 44px on both axes. The optional line-number gutter sits on Raised Gray in Muted Ink (never Faint Ink) behind a right hairline, with numbers right-aligned to a 2ch minimum so rows stay aligned. When a line is clipped, a soft edge shadow marks each side that hides code, and the code becomes a keyboard tab stop. Highlighting arrives pre-tokenized; Copy always copies the raw code.
 
 ## Do's and Don'ts
 

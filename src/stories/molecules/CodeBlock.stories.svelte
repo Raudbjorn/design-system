@@ -1,5 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
+  import { expect, waitFor } from 'storybook/test';
   import { CodeBlock } from '../../lib/index';
 
   const { Story } = defineMeta({
@@ -60,3 +61,17 @@ async function probe(port: number): Promise<Result<string, string>> {
   name="Long lines"
   args={{ code: longLine, filename: 'nginx.service', showLineNumbers: true }}
 />
+
+<Story
+  name="Narrow scroller"
+  asChild
+  play={async ({ canvasElement }) => {
+    // A clipped line makes the scroller a tab stop and raises the right edge shadow.
+    const pre = canvasElement.querySelector('[data-sv="codeblock"] pre');
+    await waitFor(() => expect(pre).toHaveAttribute('tabindex', '0'));
+  }}
+>
+  <div style="max-inline-size: 20rem">
+    <CodeBlock code={longLine} filename="nginx.service" showLineNumbers />
+  </div>
+</Story>

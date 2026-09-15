@@ -1,4 +1,4 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/svelte';
 import { flushSync } from 'svelte';
 import CodeBlock from './CodeBlock.svelte';
@@ -272,5 +272,89 @@ describe('CodeBlock', () => {
 
     screen.getByRole('button', { name: /copy/i }).click();
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith('const x');
+  });
+
+  describe('horizontal overflow', () => {
+    // jsdom has no layout, so the scroller's metrics and ResizeObserver are stubbed.
+    let scrollWidth = 0;
+    let clientWidth = 0;
+    const observers: Array<{ callback: () => void; disconnect: ReturnType<typeof vi.fn> }> = [];
+    const scroller = (container: HTMLElement) =>
+      container.querySelector('[data-sv="codeblock"] pre') as HTMLElement;
+
+    beforeEach(() => {
+      scrollWidth = 0;
+      clientWidth = 0;
+      observers.length = 0;
+      vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockImplementation(() => scrollWidth);
+      vi.spyOn(Element.prototype, 'clientWidth', 'get').mockImplementation(() => clientWidth);
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          disconnect = vi.fn();
+          constructor(callback: () => void) {
+            observers.push({ callback, disconnect: this.disconnect });
+          }
+          observe() {}
+        }
+      );
+    });
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+      vi.unstubAllGlobals();
+    });
+
+    it('takes no tab stop when the code fits', () => {
+      scrollWidth = 300;
+      clientWidth = 300;
+      const { container } = render(CodeBlock, { code: 'short' });
+      flushSync();
+      expect(scroller(container)).not.toHaveAttribute('tabindex');
+    });
+
+    it('is keyboard-focusable while it overflows and drops the tab stop once it fits', () => {
+      scrollWidth = 900;
+      clientWidth = 300;
+      const { container } = render(CodeBlock, { code: 'a very long line' });
+      flushSync();
+      const pre = scroller(container);
+      expect(pre).toHaveAttribute('tabindex', '0');
+
+      clientWidth = 900;
+      observers.at(-1)?.callback();
+      expect(pre).not.toHaveAttribute('tabindex');
+    });
+
+    it('measures again when the code changes', async () => {
+      scrollWidth = 300;
+      clientWidth = 300;
+      const { container, rerender } = render(CodeBlock, { code: 'short' });
+      flushSync();
+      expect(scroller(container)).not.toHaveAttribute('tabindex');
+
+      scrollWidth = 900;
+      await rerender({ code: 'now a much longer line' });
+      flushSync();
+      expect(scroller(container)).toHaveAttribute('tabindex', '0');
+    });
+
+    it('measures once when ResizeObserver is unavailable', () => {
+      vi.stubGlobal('ResizeObserver', undefined);
+      scrollWidth = 900;
+      clientWidth = 300;
+      const { container } = render(CodeBlock, { code: 'a very long line' });
+      flushSync();
+      expect(scroller(container)).toHaveAttribute('tabindex', '0');
+    });
+
+    it('disconnects its ResizeObserver on unmount', () => {
+      const { unmount } = render(CodeBlock, { code: 'x' });
+      flushSync();
+      const observer = observers.at(-1);
+      expect(observer).toBeDefined();
+      unmount();
+      expect(observer?.disconnect).toHaveBeenCalled();
+    });
   });
 });

@@ -63,6 +63,25 @@
     }
   });
 
+  // Code clipped by the scroller must be reachable by keyboard (WCAG 2.1.1), and
+  // code that fits takes no tab stop. Overflow is only known after layout, so the
+  // attribute is set here rather than in markup.
+  let scroller = $state<HTMLPreElement | null>(null);
+  $effect(() => {
+    const pre = scroller;
+    if (!pre) return;
+    void [code, html]; // measure again when the content changes
+    const measure = () => {
+      if (pre.scrollWidth > pre.clientWidth) pre.tabIndex = 0;
+      else pre.removeAttribute('tabindex');
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(pre);
+    return () => observer.disconnect();
+  });
+
   async function copy() {
     // Clipboard API is unavailable outside secure contexts (plain-HTTP staging,
     // some webviews); guard so the copy button never throws on click.
@@ -95,7 +114,7 @@
         {#each lines as _, i}<li>{i + 1}</li>{/each}
       </ol>
     {/if}
-    <pre><code>{#if html}{@html html}{:else}{code}{/if}</code></pre>
+    <pre bind:this={scroller}><code>{#if html}{@html html}{:else}{code}{/if}</code></pre>
   </div>
 </figure>
 
@@ -117,6 +136,9 @@
   }
   .name { font-family: var(--sv-font-mono); font-size: var(--sv-fs-xs); color: var(--sv-text-muted); }
   figcaption button {
+    position: relative;
+    /* 24px meets WCAG 2.5.8 without leaning on the spacing exception. */
+    min-block-size: 1.5rem;
     font-family: var(--sv-font-sans);
     font-size: var(--sv-fs-xs);
     color: var(--sv-text-muted);
@@ -128,6 +150,16 @@
   }
   figcaption button:hover { color: var(--sv-accent); border-color: var(--sv-accent); }
   figcaption button:focus-visible { outline: 2px solid var(--sv-accent); outline-offset: 2px; }
+  /* Touch: the caption grows to 3rem and the Copy hit area to at least 44px on
+     both axes, without growing the hairline button. */
+  @media (pointer: coarse) {
+    figcaption { padding-block: var(--sv-space-3); }
+    figcaption button::after {
+      content: '';
+      position: absolute;
+      inset: calc(-1 * var(--sv-space-3)) calc(-1 * var(--sv-space-2));
+    }
+  }
   .body { display: flex; }
   .body.numbered {
     /* Two-column grid: gutter | code, so long lines wrap inside the code column only. */
@@ -163,7 +195,17 @@
     font-size: var(--sv-fs-sm);
     line-height: var(--sv-lh-relaxed);
     color: var(--sv-text);
+    /* Scroll cue: surface-3 covers pinned to the content ends (local) hide the
+       edge shadows (scroll) until code is clipped on that side. The 0.35 alpha
+       is --sv-shadow-md's. */
+    background:
+      linear-gradient(to right, var(--sv-surface-3) 50%, transparent) left / var(--sv-space-8) 100% no-repeat local,
+      linear-gradient(to left, var(--sv-surface-3) 50%, transparent) right / var(--sv-space-8) 100% no-repeat local,
+      linear-gradient(to right, rgb(0 0 0 / 0.35), transparent) left / var(--sv-space-3) 100% no-repeat scroll,
+      linear-gradient(to left, rgb(0 0 0 / 0.35), transparent) right / var(--sv-space-3) 100% no-repeat scroll;
   }
+  /* Inset ring: the figure clips overflow, so an outside ring would be cut off. */
+  pre:focus-visible { outline: 2px solid var(--sv-accent); outline-offset: -2px; }
   /* UA stylesheets set `code { font-family: monospace }`, which beats
      inheritance and swaps in the system mono — wrong face AND taller line
      boxes that drift out of alignment with the gutter. */

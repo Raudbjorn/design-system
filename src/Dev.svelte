@@ -431,6 +431,11 @@
     .ramp-row { grid-template-columns: 1fr; gap: var(--sv-space-1); }
   }
 
+  /* Touch: the theme toggle in the collapsed panel gets a 44px target. */
+  @media (pointer: coarse) {
+    .theme { min-block-size: 2.75rem; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hero,
     .spec-section { animation: none; }
