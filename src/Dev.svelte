@@ -93,7 +93,7 @@
 
   <Stack gap={12}>
     <section class="spec-section">
-      <h2 class="eyebrow">--sv-* · tokens are the contract</h2>
+      <h2 class="section-title">--sv-* · tokens are the contract</h2>
       <Stack gap={4}>
         <CodeBlock code={paletteCss} html={paletteHtml} filename="colors.css" showLineNumbers />
         <div class="chip-row">
@@ -118,7 +118,7 @@
     </section>
 
     <section class="spec-section">
-      <h2 class="eyebrow">[data-sv="heading"]</h2>
+      <h2 class="section-title">[data-sv="heading"]</h2>
       <Stack gap={2}>
         <Heading level={3}>Semantic structure, visual hierarchy</Heading>
         <Text size="sm" tone="muted">
@@ -129,12 +129,12 @@
     </section>
 
     <section class="spec-section" id="type">
-      <h2 class="eyebrow">--sv-fs-* · type ramp</h2>
+      <h2 class="section-title">--sv-fs-* · type ramp</h2>
       <Stack gap={4}>
         {#each headingRamp as row (row.level)}
           <div class="ramp-row">
             <span class="ramp-label">{row.token}</span>
-            <span class="ramp-sample" data-level={row.level}>{row.sample}</span>
+            <span class="ramp-sample" data-level={row.level} lang="is">{row.sample}</span>
           </div>
         {/each}
         <div class="ramp-row">
@@ -157,7 +157,7 @@
     </section>
 
     <section class="spec-section">
-      <h2 class="eyebrow">[data-sv="button"]</h2>
+      <h2 class="section-title">[data-sv="button"]</h2>
       <Stack gap={3}>
         <Stack direction="row" gap={2} wrap>
           <Button>Save changes</Button>
@@ -175,7 +175,7 @@
     </section>
 
     <section class="spec-section">
-      <h2 class="eyebrow">[data-sv="badge"] · [data-sv="statcard"]</h2>
+      <h2 class="section-title">[data-sv="badge"] · [data-sv="statcard"]</h2>
       <Stack gap={4}>
         <Stack direction="row" gap={2} wrap>
           <Badge>queued</Badge>
@@ -193,7 +193,7 @@
     </section>
 
     <section class="spec-section">
-      <h2 class="eyebrow">
+      <h2 class="section-title">
         [data-sv="link"] · [data-sv="kbd"] · [data-sv="icon"] · [data-sv="avatar"]
       </h2>
       <div class="parts">
@@ -223,9 +223,9 @@
     </section>
 
     <section class="spec-section">
-      <h2 class="eyebrow">[data-sv="card"]</h2>
+      <h2 class="section-title">[data-sv="card"]</h2>
       <Card>
-        {#snippet header()}<Text size="xs" tone="muted" mono as="span">changelog · unreleased</Text>{/snippet}
+        {#snippet header()}<Text size="sm" tone="muted" mono as="span">changelog · unreleased</Text>{/snippet}
         <Text>
           A semantic font-weight ramp, line numbers on CodeBlock, this self-documenting
           specimen page, and a leaner npm tarball.
@@ -264,8 +264,8 @@
   .hero h1 {
     margin: 0;
     font-family: var(--sv-font-mono);
-    /* 700, not --sv-font-weight-bold: the Iosevka subset ships 400 + 700 static faces. */
-    font-weight: 700;
+    /* Bold role (650). Iosevka ships only 400 and 700 faces, so this renders with 700. */
+    font-weight: var(--sv-font-weight-bold);
     font-size: var(--sv-fs-3xl);
     line-height: var(--sv-lh-tight);
     color: var(--sv-text-strong);
@@ -303,31 +303,49 @@
   .spec-section:nth-of-type(6) { animation-delay: 0.36s; }
   .deck {
     margin: var(--sv-space-3) 0 0;
-    max-width: 55ch;
     color: var(--sv-text-muted);
     line-height: var(--sv-lh-normal);
+  }
+  /* One prose measure. Inter's 0 is wider than its average letter, so 55ch sets
+     about 70 characters per line. */
+  .deck,
+  main :global(p[data-sv='text']) {
+    max-width: 55ch;
+    text-wrap: pretty;
   }
   .deck code {
     font-family: var(--sv-font-mono);
     font-size: 0.9em;
     color: var(--sv-text-strong);
   }
-  .meta {
-    margin: var(--sv-space-3) 0 0;
-    font-family: var(--sv-font-mono);
-    font-size: var(--sv-fs-xs);
-    color: var(--sv-text-faint);
-  }
+  .meta { margin: var(--sv-space-3) 0 0; }
 
   .spec-section {
     border-top: 1px solid var(--sv-border);
     padding-top: var(--sv-space-6);
   }
-  .eyebrow {
+  /* Mono chrome has two roles: section titles (the component selectors) and
+     labels (token names, values, metadata). Neither drops below --sv-fs-sm, and
+     tracking opens the narrow Iosevka letterforms on dark grounds. */
+  .section-title {
     margin: 0 0 var(--sv-space-4);
     font-family: var(--sv-font-mono);
-    font-size: var(--sv-fs-xs);
+    font-size: var(--sv-fs-base);
     font-weight: var(--sv-font-weight-normal);
+    line-height: var(--sv-lh-normal);
+    letter-spacing: 0.03em;
+    color: var(--sv-text);
+    text-wrap: balance;
+  }
+  .meta,
+  .chip-label,
+  .chip-hex,
+  .ramp-label,
+  .page-footer {
+    font-family: var(--sv-font-mono);
+    font-size: var(--sv-fs-sm);
+    line-height: var(--sv-lh-normal);
+    letter-spacing: 0.03em;
     color: var(--sv-text-muted);
   }
 
@@ -347,27 +365,14 @@
     border: 1px solid var(--sv-border);
     border-radius: var(--sv-radius-sm);
   }
-  .chip-label {
-    font-family: var(--sv-font-mono);
-    font-size: var(--sv-fs-xs);
-    color: var(--sv-text-muted);
-  }
-  .chip-hex {
-    font-family: var(--sv-font-mono);
-    font-size: var(--sv-fs-xs);
-    color: var(--sv-text-faint);
-  }
+  /* The value is what readers compare and copy; its name stays one tone quieter. */
+  .chip-hex { color: var(--sv-text); }
 
   .ramp-row {
     display: grid;
     grid-template-columns: 10rem 1fr;
     align-items: baseline;
     gap: var(--sv-space-3);
-  }
-  .ramp-label {
-    font-family: var(--sv-font-mono);
-    font-size: var(--sv-fs-xs);
-    color: var(--sv-text-faint);
   }
   .ramp-sample {
     font-family: var(--sv-font-sans);
@@ -396,7 +401,7 @@
     align-items: center;
     gap: 0.5em;
     font-family: var(--sv-font-mono);
-    font-size: var(--sv-fs-xs);
+    font-size: var(--sv-fs-sm);
     color: var(--sv-text-muted);
     background: transparent;
     border: 1px solid var(--sv-border);
@@ -404,7 +409,7 @@
     padding: 0.35em 0.75em;
     cursor: pointer;
   }
-  .theme-state { color: var(--sv-text-faint); }
+  .theme-state { color: var(--sv-text-muted); }
   .theme[aria-pressed='true'] .theme-state { color: var(--sv-accent); }
   .theme:hover { color: var(--sv-accent); border-color: var(--sv-accent); }
   .theme:focus-visible { outline: 2px solid var(--sv-accent); outline-offset: 2px; }
@@ -418,9 +423,6 @@
     align-items: baseline;
     gap: var(--sv-space-4);
     flex-wrap: wrap;
-    font-family: var(--sv-font-mono);
-    font-size: var(--sv-fs-xs);
-    color: var(--sv-text-faint);
   }
 
   /* --sv-bp-sm; custom props can't appear in @media conditions. */
