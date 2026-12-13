@@ -1,6 +1,6 @@
 <script lang="ts">
   import * as lib from './lib/index';
-  import { CodeBlock, Link, NavBar, Stack, Text, contrastRatio, dark } from './lib/index';
+  import { CodeBlock, Kbd, Link, NavBar, Stack, Text, contrastRatio, dark } from './lib/index';
   import { setThemeMode, THEME_STORAGE, type ThemeMode } from './lib/theme/index';
   import pkg from '../package.json';
   import { DEV_AMBER_KEY } from './dev-theme';
@@ -58,6 +58,23 @@
     choice = readChoice();
   }
 
+  // T cycles the picker. The keycap in the component inventory names this binding.
+  const cycleTheme = () => {
+    const index = themeChoices.findIndex((option) => option.value === choice);
+    choose(themeChoices[(index + 1) % themeChoices.length]!.value);
+  };
+  // Never while typing, and never with a modifier held, so browser and platform
+  // shortcuts keep their meaning.
+  const isTypingTarget = (target: EventTarget | null) => {
+    const element = target as HTMLElement | null;
+    if (!element) return false;
+    const tag = element.tagName;
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || element.isContentEditable;
+  };
+  // Nor while a dialog holds focus: repainting the page under an open modal or
+  // sheet reads as a fault, not a shortcut.
+  const dialogIsOpen = () => root.querySelector('[role="dialog"]') !== null;
+
   // Another tab saved a theme: show it here too, without writing storage back.
   function applyStoredChoice() {
     let amber = false;
@@ -77,16 +94,37 @@
   // same values. They and the picker follow data-theme however it changes (this
   // picker, devtools, another tab) and follow the OS preference while no theme is set.
   let hex = $state<Record<string, string>>({});
+  // Chips whose value the last theme change actually moved. They light up while
+  // they are re-read, so measured-live is something the page shows, not claims.
+  let measuredChips = $state<Set<string>>(new Set());
+  let measureRun = $state(0);
+  let measureTimer: ReturnType<typeof setTimeout> | undefined;
+  // Plain copies, never read as state: an effect that reads what it writes loops.
+  let lastHex: Record<string, string> = {};
+  let measureRuns = 0;
+  const MEASURE_HOLD_MS = 900;
   $effect(() => {
     const refresh = () => {
       choice = readChoice();
       const cs = getComputedStyle(root);
-      hex = Object.fromEntries(
+      const next = Object.fromEntries(
         [...colorChips, ...surfaceChips, 'border', 'text'].map((c) => [
           c,
           cs.getPropertyValue(`--sv-${c}`).trim()
         ])
       );
+      // The first read has nothing to compare against, so nothing lights up on load.
+      const changed = Object.keys(next).filter(
+        (token) => lastHex[token] !== undefined && lastHex[token] !== next[token]
+      );
+      lastHex = next;
+      hex = next;
+      if (changed.length === 0) return;
+      measuredChips = new Set(changed);
+      // The run counter restarts the animation when a second switch lands mid-flight.
+      measureRun = ++measureRuns;
+      clearTimeout(measureTimer);
+      measureTimer = setTimeout(() => (measuredChips = new Set()), MEASURE_HOLD_MS);
     };
     const scheme =
       typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: light)') : null;
@@ -99,15 +137,25 @@
         applyStoredChoice();
       }
     };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 't' && event.key !== 'T') return;
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (isTypingTarget(event.target) || dialogIsOpen()) return;
+      event.preventDefault();
+      cycleTheme();
+    };
     onScheme();
     const observer = new MutationObserver(refresh);
     observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     scheme?.addEventListener('change', onScheme);
     window.addEventListener('storage', onStorage);
+    window.addEventListener('keydown', onKey);
     return () => {
       observer.disconnect();
       scheme?.removeEventListener('change', onScheme);
       window.removeEventListener('storage', onStorage);
+      window.removeEventListener('keydown', onKey);
+      clearTimeout(measureTimer);
     };
   });
 
@@ -177,10 +225,10 @@ import { Button, CodeBlock, Stack } from '@svnbjrn/design';`;
 <NavBar>
   {#snippet brand()}svnbjrn{/snippet}
   <Link href="#tokens">Tokens</Link>
-  <Link href="#type">Type</Link>
   <Link href="#themes">Themes</Link>
-  <Link href="#components">Components</Link>
   <Link href="#targets">Targets</Link>
+  <Link href="#type">Type</Link>
+  <Link href="#components">Components</Link>
   <Link href="#install">Install</Link>
   <Link href={repo} external>Source</Link>
 </NavBar>
@@ -210,16 +258,21 @@ import { Button, CodeBlock, Stack } from '@svnbjrn/design';`;
             </label>
           {/each}
         </div>
-        <Text size="sm" tone="muted">
-          {#if choice === 'system'}
-            Following your OS preference, currently {resolved}.
-          {:else if choice === 'amber'}
-            Amber is set with <code>data-theme="amber"</code>. It is not a persisted library mode,
-            so this page saves the choice itself.
-          {:else}
-            Saved by <code>setThemeMode</code> and restored before first paint.
-          {/if}
-        </Text>
+        <div role="status">
+          <Text size="sm" tone="muted">
+            {#if choice === 'system'}
+              Following your OS preference, currently {resolved}.
+            {:else if choice === 'amber'}
+              Amber is set with <code>data-theme="amber"</code>. It is not a persisted library mode,
+              so this page saves the choice itself.
+            {:else}
+              Saved by <code>setThemeMode</code> and restored before first paint.
+            {/if}
+          </Text>
+        </div>
+        <p class="shortcut-hint">
+          <Text size="sm" tone="muted" as="span">Press <Kbd>T</Kbd> to cycle themes.</Text>
+        </p>
       </Stack>
     </fieldset>
   </header>
@@ -227,40 +280,56 @@ import { Button, CodeBlock, Stack } from '@svnbjrn/design';`;
   <Stack gap={12}>
     <section class="spec-section" id="tokens">
       <h2 class="section-title">Tokens are the contract <code class="sel">--sv-*</code></h2>
-      <Stack gap={4}>
+      <div class="token-grid">
         <CodeBlock code={paletteCss} html={paletteHtml} filename="colors.css" showLineNumbers />
-        <div class="chip-row" aria-label="Semantic colors with contrast on bg">
-          {#each colorChips as chip (chip)}
-            <div class="chip">
-              <div class="swatch" style:background={`var(--sv-${chip})`}></div>
-              <span class="chip-label">{chip}</span>
-              <span class="chip-hex">{hex[chip]}</span>
-              <span class="chip-ratio">{receipt(hex[chip], hex.bg)}</span>
-            </div>
-          {/each}
-        </div>
-        <div class="chip-row" aria-label="Surfaces with body text contrast">
-          {#each surfaceChips as chip (chip)}
-            <div class="chip">
-              <div class="swatch" style:background={`var(--sv-${chip})`}></div>
-              <span class="chip-label">{chip}</span>
-              <span class="chip-hex">{hex[chip]}</span>
-              <span class="chip-ratio">text {receipt(hex.text, hex[chip])}</span>
-            </div>
-          {/each}
-          <div class="chip">
-            <div class="swatch" style:background="var(--sv-border)"></div>
-            <span class="chip-label">border</span>
-            <span class="chip-hex">{hex.border}</span>
-            <span class="chip-ratio">hairline</span>
+        <Stack gap={4}>
+          <div class="chip-row" aria-label="Semantic colors with contrast on bg">
+            {#key measureRun}
+              {#each colorChips as chip (chip)}
+                <div class="chip" class:measured={measuredChips.has(chip)}>
+                  <div class="swatch" style:background={`var(--sv-${chip})`}></div>
+                  <span class="chip-label">{chip}</span>
+                  <span class="chip-hex">{hex[chip]}</span>
+                  <span class="chip-ratio">{receipt(hex[chip], hex.bg)}</span>
+                </div>
+              {/each}
+            {/key}
           </div>
-        </div>
-        <Text size="sm" tone="muted">
-          Ratios are measured live from the theme in use: each color against bg, and body text
-          against each surface. Palette tests keep the semantic colors at 4.5:1 or more on bg in
-          every built-in theme.
-        </Text>
-      </Stack>
+          <div class="chip-row" aria-label="Surfaces with body text contrast">
+            {#key measureRun}
+              {#each surfaceChips as chip (chip)}
+                <div class="chip" class:measured={measuredChips.has(chip)}>
+                  <div class="swatch" style:background={`var(--sv-${chip})`}></div>
+                  <span class="chip-label">{chip}</span>
+                  <span class="chip-hex">{hex[chip]}</span>
+                  <span class="chip-ratio">text {receipt(hex.text, hex[chip])}</span>
+                </div>
+              {/each}
+              <div class="chip" class:measured={measuredChips.has('border')}>
+                <div class="swatch" style:background="var(--sv-border)"></div>
+                <span class="chip-label">border</span>
+                <span class="chip-hex">{hex.border}</span>
+                <span class="chip-ratio">hairline</span>
+              </div>
+            {/key}
+          </div>
+          <Text size="sm" tone="muted">
+            Ratios are measured live from the theme in use: each color against bg, and body text
+            against each surface. Palette tests keep the semantic colors at 4.5:1 or more on bg in
+            every built-in theme.
+          </Text>
+        </Stack>
+      </div>
+    </section>
+
+    <section class="spec-section" id="themes">
+      <h2 class="section-title">World themes: untrusted, gated, scoped</h2>
+      <ThemeLab />
+    </section>
+
+    <section class="spec-section" id="targets">
+      <h2 class="section-title">One source, five targets</h2>
+      <Targets />
     </section>
 
     <section class="spec-section" id="type">
@@ -291,43 +360,37 @@ import { Button, CodeBlock, Stack } from '@svnbjrn/design';`;
       </Stack>
     </section>
 
-    <section class="spec-section" id="themes">
-      <h2 class="section-title">World themes: untrusted, gated, scoped</h2>
-      <ThemeLab />
-    </section>
-
     <section class="spec-section" id="components">
       <h2 class="section-title">{componentCount} components <code class="sel">[data-sv]</code></h2>
       <Inventory {componentCount} />
     </section>
 
-    <section class="spec-section" id="targets">
-      <h2 class="section-title">One source, five targets</h2>
-      <Targets />
-    </section>
-
     <section class="spec-section" id="install">
       <h2 class="section-title">Install from source</h2>
-      <Stack gap={4}>
-        <Text>
-          Not published to npm. Add it from GitHub; it needs Node.js 22.18 or newer, with Svelte 5
-          as a peer dependency.
-        </Text>
-        <CodeBlock code={installCode} html={installHtml} filename="terminal" />
-        <CodeBlock code={usageCode} html={usageHtml} filename="main.ts" />
-        <ul class="next-steps">
-          {#each nextSteps as step (step.href)}
-            <li>
-              <Link href={step.href} external>{step.label}</Link>
-              <span class="note">{step.note}</span>
-            </li>
-          {/each}
-        </ul>
-        <Text size="sm" tone="muted">
-          In a clone of the repository, <code class="inline-code">pnpm run storybook</code> opens the component stories
-          in dark, light, and amber.
-        </Text>
-      </Stack>
+      <div class="install-grid">
+        <Stack gap={4}>
+          <Text>
+            Not published to npm. Add it from GitHub; it needs Node.js 22.18 or newer, with Svelte 5
+            as a peer dependency.
+          </Text>
+          <CodeBlock code={installCode} html={installHtml} filename="terminal" />
+          <CodeBlock code={usageCode} html={usageHtml} filename="main.ts" />
+        </Stack>
+        <Stack gap={4}>
+          <ul class="next-steps">
+            {#each nextSteps as step (step.href)}
+              <li>
+                <Link href={step.href} external>{step.label}</Link>
+                <span class="note">{step.note}</span>
+              </li>
+            {/each}
+          </ul>
+          <Text size="sm" tone="muted">
+            In a clone of the repository, <code class="inline-code">pnpm run storybook</code> opens the component stories
+            in dark, light, and amber.
+          </Text>
+        </Stack>
+      </div>
     </section>
   </Stack>
 
@@ -349,14 +412,27 @@ import { Button, CodeBlock, Stack } from '@svnbjrn/design';`;
     accent-color: var(--sv-accent);
     caret-color: var(--sv-accent);
     scrollbar-color: var(--sv-border) var(--sv-bg);
+    /* Core tokens declare no color-scheme, so the page tells the browser which
+       ground its own chrome should use: system defers to the OS, the explicit
+       themes pin it. Amber is a dark ground. */
+    color-scheme: light dark;
+  }
+  :global(html[data-theme='dark']),
+  :global(html[data-theme='amber']) {
+    color-scheme: dark;
+  }
+  :global(html[data-theme='light']) {
+    color-scheme: light;
   }
   :global(::selection) {
     background: color-mix(in oklab, var(--sv-accent) 35%, transparent);
     color: var(--sv-text-strong);
   }
 
+  /* Two densities: prose and code keep their reading measure (55ch below), while
+     paired evidence and grids use the frame's width. */
   main {
-    max-width: 44rem;
+    max-width: 72rem;
     margin-inline: auto;
     padding: var(--sv-space-8) var(--sv-space-4) var(--sv-space-12);
   }
@@ -417,7 +493,7 @@ import { Button, CodeBlock, Stack } from '@svnbjrn/design';`;
 
   .spec-section {
     border-top: 1px solid var(--sv-border);
-    padding-top: var(--sv-space-6);
+    padding-top: var(--sv-space-8);
     /* Anchored sections land below the sticky NavBar, not under it. */
     scroll-margin-top: calc(var(--sv-space-12) + var(--sv-space-4));
   }
@@ -475,6 +551,19 @@ import { Button, CodeBlock, Stack } from '@svnbjrn/design';`;
   }
   /* The value is what readers compare and copy; its name stays one tone quieter. */
   .chip-hex { color: var(--sv-text); }
+  /* A re-measured value arrives lit and settles into its own tone. The theme lab
+     receipts answer a package change the same way: one idea, two places. Color
+     only, so it still reads under reduced motion. */
+  /* The lit colour is held before it settles. An ease-out from the first frame
+     resolves in about 40ms, which runs without ever being seen. */
+  @keyframes sv-measure {
+    0%,
+    35% { color: var(--sv-accent); }
+  }
+  .chip.measured .chip-hex,
+  .chip.measured .chip-ratio {
+    animation: sv-measure 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
 
   .ramp-row {
     display: grid;
@@ -493,6 +582,14 @@ import { Button, CodeBlock, Stack } from '@svnbjrn/design';`;
   .ramp-sample[data-level='3'] { font-size: var(--sv-fs-xl); }
   .ramp-sample[data-level='4'] { font-size: var(--sv-fs-lg); }
 
+  .token-grid,
+  .install-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sv-space-6);
+    align-items: start;
+  }
+
   .next-steps {
     display: grid;
     gap: var(--sv-space-2);
@@ -508,6 +605,13 @@ import { Button, CodeBlock, Stack } from '@svnbjrn/design';`;
     font-size: var(--sv-fs-sm);
   }
   .next-steps .note { color: var(--sv-text-muted); }
+  /* A standalone link is a pointer target: WCAG 2.5.8 wants 24px, and these set at
+     --sv-fs-sm, so the box is padded rather than the type enlarged. Links inside a
+     sentence are exempt and keep their measure. */
+  .next-steps :global(a),
+  .page-footer :global(a) {
+    padding-block: 3px;
+  }
 
   /* Theme picker: native radios, so arrow keys move the choice and the group
      announces its legend. The invisible input covers its whole segment. */
@@ -576,6 +680,22 @@ import { Button, CodeBlock, Stack } from '@svnbjrn/design';`;
     align-items: baseline;
     gap: var(--sv-space-4);
     flex-wrap: wrap;
+  }
+
+  /* The binding works on any keyboard; the hint is only for a visitor who has one
+     to take it up with. The keycap cell in the inventory names it either way. */
+  .shortcut-hint { display: none; margin: 0; }
+  @media (hover: hover) and (pointer: fine) {
+    .shortcut-hint { display: block; }
+  }
+
+  /* --sv-bp-md and --sv-bp-lg; custom props can't appear in @media conditions. */
+  @media (min-width: 768px) {
+    main { padding-inline: var(--sv-space-6); }
+  }
+  @media (min-width: 1024px) {
+    .token-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .install-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   }
 
   /* --sv-bp-sm; custom props can't appear in @media conditions. */

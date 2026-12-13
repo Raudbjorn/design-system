@@ -83,14 +83,19 @@
 <style>
   .targets {
     display: grid;
-    gap: var(--sv-space-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--sv-space-6);
     margin: 0;
     padding: 0;
     list-style: none;
   }
+  /* Each target spans a head row and an excerpt row of the parent grid, so heads that
+     wrap differently still leave the excerpts in one row aligned. */
   .target {
     display: grid;
-    gap: var(--sv-space-2);
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: var(--sv-space-2);
     min-inline-size: 0;
   }
   .target-head {

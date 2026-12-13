@@ -123,8 +123,8 @@
         <figcaption><code>&lt;Link href external&gt;</code></figcaption>
       </figure>
       <figure class="cell">
-        <Text size="sm"><Kbd>Ctrl</Kbd> + <Kbd>K</Kbd></Text>
-        <figcaption><code>&lt;Kbd&gt;</code> · a keycap only; no shortcut is bound</figcaption>
+        <Text size="sm"><Kbd>T</Kbd> cycles the theme · <Kbd>Esc</Kbd> closes an overlay</Text>
+        <figcaption><code>&lt;Kbd&gt;</code> · both keys are bound on this page</figcaption>
       </figure>
       <figure class="cell">
         <Stack direction="row" gap={3} align="center">
@@ -229,7 +229,7 @@
   <section class="group" aria-labelledby="group-data">
     <h3 class="group-title" id="group-data">Data</h3>
     <div class="cells">
-      <figure class="cell wide">
+      <figure class="cell wide-below-lg">
         <Stack direction="row" gap={4} wrap>
           <StatCard value={String(componentCount)} label="Components" tone="accent" />
           <StatCard value="128" label="Deploys" />
@@ -240,7 +240,7 @@
           component count is live
         </figcaption>
       </figure>
-      <figure class="cell wide">
+      <figure class="cell wide-below-lg span-2-lg">
         <Table columns={serviceColumns} rows={serviceRows} rowKey="id">
           {#snippet cell({ column, value })}
             {#if column.key === 'status'}
@@ -252,11 +252,11 @@
         </Table>
         <figcaption><code>&lt;Table columns rows cell&gt;</code> · sample data</figcaption>
       </figure>
-      <figure class="cell wide">
-        <Timeline items={releaseSteps} />
+      <figure class="cell">
+        <Timeline items={releaseSteps} mode="end" />
         <figcaption><code>&lt;Timeline items mode variant&gt;</code> · sample data</figcaption>
       </figure>
-      <figure class="cell wide">
+      <figure class="cell">
         <Text size="sm">
           CodeBlock carries this page: the token file, the world-theme usage, the generated
           targets, and the install line.
@@ -273,7 +273,7 @@
         <Text size="sm">The bar at the top of this page. Below 768px its links collapse behind a toggle.</Text>
         <figcaption><code>&lt;NavBar brand&gt;</code></figcaption>
       </figure>
-      <figure class="cell wide">
+      <figure class="cell">
         <div>
           <Tabs tabs={demoTabs} bind:value={demoTab} aria-label="Tabs demo" />
           {#each demoTabs as tab (tab.id)}
@@ -284,7 +284,7 @@
         </div>
         <figcaption><code>&lt;Tabs tabs value&gt;</code> · the page renders each tabpanel</figcaption>
       </figure>
-      <figure class="cell wide">
+      <figure class="cell">
         <Breadcrumb items={crumbs} />
         <figcaption><code>&lt;Breadcrumb items&gt;</code></figcaption>
       </figure>
@@ -355,7 +355,7 @@
   .cells {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-    gap: var(--sv-space-8) var(--sv-space-6);
+    gap: var(--sv-space-6);
   }
   .cell {
     display: flex;
@@ -364,7 +364,14 @@
     margin: 0;
     min-inline-size: 0;
   }
-  .cell.wide { grid-column: 1 / -1; }
+  .cell.wide,
+  .cell.wide-below-lg { grid-column: 1 / -1; }
+  /* --sv-bp-lg: the 72rem frame holds exactly three 18rem tracks from here up, so a
+     two-track cell never forces an extra column. */
+  @media (min-width: 1024px) {
+    .cell.wide-below-lg { grid-column: auto; }
+    .cell.span-2-lg { grid-column: span 2; }
+  }
   .tab-panel { padding-block-start: var(--sv-space-3); }
   /* Captions name the component and the props the demo exercises. */
   figcaption {
